@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HayDay – Cửa Hàng Đồ Len Thủ Công TP.HCM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Thanh thông báo luôn hiển thị -->
+  <div class="practice-bar" role="status" aria-live="polite">
+    <span>🧶 Website thực hành – không bán hàng thật</span>
+  </div>
+
+  <!-- Đầu trang -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="Trang chủ HayDay">
+        <span class="logo-text">HayDay</span>
+        <span class="logo-sub">Đồ len thủ công • TP.HCM</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a href="#san-pham">Sản phẩm</a>
+        <a href="#chinh-sach">Chính sách</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+
+      <button type="button" id="open-cart-btn" class="cart-trigger" aria-label="Mở giỏ hàng">
+        <span class="cart-icon" aria-hidden="true">🛒</span>
+        <span class="cart-label">Giỏ hàng</span>
+        <span id="cart-count" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Banner khuyến mãi -->
+    <section class="hero-banner" aria-label="Khuyến mãi nổi bật">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-pill">✨ Ưu đãi đồ len TP.HCM • Website thực hành – không bán hàng thật</div>
+          <h1>Đồ len móc tay ấm áp, tỉ mỉ cho góc nhỏ của bạn</h1>
+          <p class="hero-desc">
+            HayDay mang đến những món đồ len Decor và Gia dụng làm thủ công tại TP.HCM.
+            <strong>Miễn phí giao hàng cho đơn từ 300.000đ</strong> (đơn dưới 300.000đ phí ship chỉ 25.000đ),
+            nhận hàng kiểm tra rồi mới thanh toán (COD).
+          </p>
+          <div class="hero-actions">
+            <a href="#san-pham" class="btn btn-primary">Xem 8 sản phẩm len</a>
+            <button type="button" id="hero-open-cart" class="btn btn-outline">Xem giỏ hàng</button>
+          </div>
+          <div class="hero-highlights">
+            <span>🚚 Freeship đơn từ 300.000đ</span>
+            <span>💵 Thanh toán khi nhận hàng (COD)</span>
+            <span>🔄 Đổi trả trong 7 ngày</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="visual-tile tile-1"><span>🌷</span><small>Decor</small></div>
+          <div class="visual-tile tile-2"><span>👜</span><small>Gia dụng</small></div>
+          <div class="visual-tile tile-3"><span>🧸</span><small>Quà tặng</small></div>
+          <div class="visual-tile tile-4"><span>🧶</span><small>Thủ công</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Danh mục sản phẩm -->
+    <section id="san-pham" class="section products-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Danh mục đồ len HayDay</h2>
+            <p class="section-sub">Chọn nhanh theo nhu cầu trang trí (Decor) hoặc sử dụng hằng ngày (Gia dụng).</p>
+          </div>
+
+          <div class="filter-group" role="tablist" aria-label="Bộ lọc nhóm sản phẩm">
+            <button type="button" class="filter-btn active" data-category="Tất cả" role="tab" aria-selected="true">
+              Tất cả <span class="filter-count" id="count-all">8</span>
+            </button>
+            <button type="button" class="filter-btn" data-category="Decor" role="tab" aria-selected="false">
+              Decor <span class="filter-count" id="count-decor">4</span>
+            </button>
+            <button type="button" class="filter-btn" data-category="Gia dụng" role="tab" aria-selected="false">
+              Gia dụng <span class="filter-count" id="count-giadung">4</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="product-grid" class="product-grid" aria-live="polite">
+          <!-- Sản phẩm được render bằng script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Chính sách & Liên hệ -->
+    <section id="chinh-sach" class="section policy-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Chính sách mua hàng &amp; Liên hệ</h2>
+            <p class="section-sub">Thông tin rõ ràng, minh bạch giúp bạn yên tâm khi đặt đồ len tại HayDay.</p>
+          </div>
+        </div>
+
+        <div class="policy-grid">
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">🚚</div>
+            <h3>Chính sách giao hàng</h3>
+            <ul>
+              <li>Phí giao hàng đồng giá <strong>25.000đ</strong> toàn quốc.</li>
+              <li><strong>Miễn phí giao hàng</strong> cho đơn hàng từ <strong>300.000đ</strong> trở lên.</li>
+              <li>Nội thành TP.HCM giao dự kiến 1–2 ngày; tỉnh thành khác 3–4 ngày làm việc.</li>
+              <li>Chỉ hỗ trợ <strong>thanh toán khi nhận hàng (COD)</strong>, được xem hàng trước khi trả tiền.</li>
+            </ul>
+          </article>
+
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">🔄</div>
+            <h3>Chính sách đổi trả trong 7 ngày</h3>
+            <ul>
+              <li>Hỗ trợ đổi mới hoặc hoàn tiền trong vòng <strong>7 ngày</strong> kể từ ngày nhận hàng.</li>
+              <li>Áp dụng khi sản phẩm bị lỗi đường móc, bung sợi, giao sai mẫu hoặc hư hại do vận chuyển.</li>
+              <li>Điều kiện: sản phẩm còn nguyên vẹn, chưa qua giặt tẩy hay sử dụng.</li>
+              <li>HayDay chịu 100% chi phí vận chuyển cho đơn đổi trả do lỗi từ cửa hàng.</li>
+            </ul>
+          </article>
+
+          <article id="lien-he" class="policy-card contact-card">
+            <div class="policy-icon" aria-hidden="true">📍</div>
+            <h3>Thông tin liên hệ HayDay</h3>
+            <ul class="contact-list">
+              <li><strong>Cửa hàng:</strong> HayDay – Đồ Len Thủ Công</li>
+              <li><strong>Địa chỉ:</strong> 128 Nguyễn Đình Chiểu, Quận 3, TP.HCM <em>(địa chỉ minh họa)</em></li>
+              <li><strong>Điện thoại / Zalo:</strong> 0900 123 456 <em>(số minh họa)</em></li>
+              <li><strong>Email:</strong> lienhe@hayday-len.example</li>
+              <li><strong>Giờ mở cửa:</strong> 08:30 – 21:00 (Thứ 2 – Chủ nhật)</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Chân trang -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>HayDay</strong> – Cửa hàng đồ len thủ công tại TP.HCM.</p>
+      <p class="footer-note">Website thực hành – không bán hàng thật • Chỉ thanh toán khi nhận hàng (COD)</p>
+    </div>
+  </footer>
+
+  <!-- Lớp phủ nền khi mở giỏ hàng -->
+  <div id="cart-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+  <!-- Ngăn kéo Giỏ hàng & Đặt hàng COD -->
+  <aside id="cart-drawer" class="cart-drawer" aria-label="Giỏ hàng và đặt hàng" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2>Giỏ hàng của bạn</h2>
+        <p class="drawer-note">Website thực hành – không bán hàng thật</p>
+      </div>
+      <button type="button" id="close-cart-btn" class="icon-close" aria-label="Đóng giỏ hàng">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- Thông báo tiến độ miễn phí giao hàng -->
+      <div id="freeship-banner" class="freeship-banner">
+        Thêm sản phẩm để nhận miễn phí giao hàng cho đơn từ <strong>300.000đ</strong>.
+      </div>
+
+      <!-- Danh sách sản phẩm trong giỏ -->
+      <div id="cart-items" class="cart-items">
+        <!-- Render bằng script.js -->
+      </div>
+
+      <!-- Tổng kết tiền -->
+      <div id="cart-summary" class="cart-summary hidden">
+        <div class="summary-row">
+          <span>Tạm tính</span>
+          <strong id="subtotal-amount">0đ</strong>
+        </div>
+        <div class="summary-row">
+          <span>Phí giao hàng</span>
+          <strong id="shipping-amount">25.000đ</strong>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Tổng tiền</span>
+          <strong id="total-amount">0đ</strong>
+        </div>
+      </div>
+
+      <!-- Form đặt hàng COD -->
+      <form id="checkout-form" class="checkout-form hidden" novalidate>
+        <h3>Thông tin đặt hàng</h3>
+
+        <div class="form-field">
+          <label for="customer-name">Họ tên <span class="req">*</span></label>
+          <input type="text" id="customer-name" name="customerName" placeholder="Ví dụ: Nguyễn Minh Anh" required autocomplete="name">
+        </div>
+
+        <div class="form-field">
+          <label for="customer-phone">Số điện thoại <span class="req">*</span></label>
+          <input type="tel" id="customer-phone" name="customerPhone" inputmode="tel" placeholder="Ví dụ: 0901234567" required autocomplete="tel">
+        </div>
+
+        <div class="form-field">
+          <label for="customer-address">Địa chỉ giao hàng <span class="req">*</span></label>
+          <textarea id="customer-address" name="customerAddress" rows="2" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, TP.HCM" required autocomplete="street-address"></textarea>
+        </div>
+
+        <div class="form-field">
+          <label for="customer-note">Ghi chú (không bắt buộc)</label>
+          <input type="text" id="customer-note" name="customerNote" placeholder="Ví dụ: Giao giờ hành chính, gọi trước khi đến">
+        </div>
+
+        <div class="payment-box">
+          <span class="payment-title">Phương thức thanh toán</span>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="COD" checked>
+            <span>
+              <strong>Thanh toán khi nhận hàng (COD)</strong>
+              <small>Chỉ hỗ trợ thanh toán tiền mặt khi nhận hàng. Không thanh toán online, không thu thông tin thẻ.</small>
+            </span>
+          </label>
+        </div>
+
+        <label class="consent-box">
+          <input type="checkbox" id="consent-checkbox" required>
+          <span>Tôi đồng ý cho cửa hàng dùng thông tin này để giao hàng <span class="req">*</span></span>
+        </label>
+
+        <div id="form-error" class="form-error hidden" role="alert"></div>
+
+        <button type="submit" class="btn btn-primary btn-full">Đặt hàng ngay (COD)</button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Hộp thoại xác nhận đặt hàng thành công -->
+  <div id="order-success-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="success-title">
+    <div class="modal-card">
+      <div class="success-badge" aria-hidden="true">🎉</div>
+      <h2 id="success-title">Đặt hàng thành công!</h2>
+      <p class="success-thank">
+        Cảm ơn bạn đã ủng hộ <strong>HayDay</strong>! Đơn hàng thực hành của bạn đã được ghi nhận trên trình duyệt.
+      </p>
+
+      <div class="order-code-box">
+        <span>Mã đơn hàng của bạn</span>
+        <strong id="order-code">HD-000000</strong>
+      </div>
+
+      <div id="order-recap" class="order-recap"></div>
+
+      <p class="success-practice-note">Website thực hành – không bán hàng thật. Đơn hàng không được gửi đi đâu.</p>
+
+      <button type="button" id="close-success-btn" class="btn btn-primary btn-full">Tiếp tục xem sản phẩm</button>
+    </div>
+  </div>
+
+  <!-- Thông báo nhanh khi thêm vào giỏ -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

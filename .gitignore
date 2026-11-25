@@ -1,0 +1,30 @@
+# File hệ thống và trình soạn thảo
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Thư mục và file cài đặt sẵn trong thư mục dự án (không xóa, chỉ bỏ qua khi commit)
+bin/
+cmd/
+dev/
+etc/
+tmp/
+ucrt64/
+usr/
+v2/
+git-bash.exe
+git-cmd.exe
+unins001.dat
+unins001.exe
+unins001.msg
+LICENSE.txt
+ReleaseNotes.html
+
+# Thư mục liên kết dự án Vercel
+.vercel/
+
+.vercel
+.env*
