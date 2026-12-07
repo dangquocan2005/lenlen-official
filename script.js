@@ -1,7 +1,7 @@
-// HayDay – Xử lý danh mục, bộ lọc, giỏ hàng localStorage và đặt hàng COD
+// LenLen.Official – Xử lý danh mục, bộ lọc, giỏ hàng localStorage và đặt hàng COD
 
 (function () {
-  const STORAGE_KEY = 'hayday_cart_v1';
+  const STORAGE_KEY = 'lenlen_cart_v1';
   const SHIPPING_FEE = 25000;
   const FREESHIP_THRESHOLD = 300000;
 
@@ -302,14 +302,14 @@
     formErrorEl.classList.add('hidden');
   }
 
-  // Sinh mã đơn hàng dạng HD-YYMMDD-XXXX
+  // Sinh mã đơn hàng dạng LL-YYMMDD-XXXX
   function generateOrderCode() {
     const now = new Date();
     const yy = String(now.getFullYear()).slice(-2);
     const mm = String(now.getMonth() + 1).padStart(2, '0');
     const dd = String(now.getDate()).padStart(2, '0');
     const randomPart = Math.floor(1000 + Math.random() * 9000);
-    return `HD-${yy}${mm}${dd}-${randomPart}`;
+    return `LL-${yy}${mm}${dd}-${randomPart}`;
   }
 
   // Kiểm tra số điện thoại Việt Nam cơ bản

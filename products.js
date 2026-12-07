@@ -1,9 +1,9 @@
-// Danh sách 8 sản phẩm đồ len thủ công HayDay (2 nhóm: Decor, Gia dụng)
+// Danh sách 8 sản phẩm đồ len thủ công LenLen.Official (2 nhóm: Decor, Gia dụng)
 // Không dùng ảnh Internet; hiển thị bằng khối màu pastel và biểu tượng emoji.
 
 const PRODUCTS = [
   {
-    id: 'hd-01',
+    id: 'll-01',
     name: 'Hoa Tulip Len Để Bàn',
     category: 'Decor',
     price: 95000,
@@ -13,7 +13,7 @@ const PRODUCTS = [
     accentColor: '#D96B78'
   },
   {
-    id: 'hd-02',
+    id: 'll-02',
     name: 'Chậu Xương Rồng Len Mini',
     category: 'Decor',
     price: 85000,
@@ -23,7 +23,7 @@ const PRODUCTS = [
     accentColor: '#4A7C59'
   },
   {
-    id: 'hd-03',
+    id: 'll-03',
     name: 'Bó Hoa Hướng Dương Len',
     category: 'Decor',
     price: 145000,
@@ -33,7 +33,7 @@ const PRODUCTS = [
     accentColor: '#C98A1A'
   },
   {
-    id: 'hd-04',
+    id: 'll-04',
     name: 'Móc Khóa Gấu Len Thủ Công',
     category: 'Decor',
     price: 65000,
@@ -43,7 +43,7 @@ const PRODUCTS = [
     accentColor: '#A66A3E'
   },
   {
-    id: 'hd-05',
+    id: 'll-05',
     name: 'Túi Tote Len Móc Tay',
     category: 'Gia dụng',
     price: 185000,
@@ -53,7 +53,7 @@ const PRODUCTS = [
     accentColor: '#C85A32'
   },
   {
-    id: 'hd-06',
+    id: 'll-06',
     name: 'Bộ 2 Lót Ly Len Hoa Cúc',
     category: 'Gia dụng',
     price: 75000,
@@ -63,7 +63,7 @@ const PRODUCTS = [
     accentColor: '#B88B14'
   },
   {
-    id: 'hd-07',
+    id: 'll-07',
     name: 'Bao Bình Nước Len Quai Đeo',
     category: 'Gia dụng',
     price: 110000,
@@ -73,7 +73,7 @@ const PRODUCTS = [
     accentColor: '#3E6D9C'
   },
   {
-    id: 'hd-08',
+    id: 'll-08',
     name: 'Giỏ Len Đựng Đồ Cá Nhân',
     category: 'Gia dụng',
     price: 155000,
