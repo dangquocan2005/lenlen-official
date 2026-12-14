@@ -1,7 +1,7 @@
-// LenLen.Official – Xử lý danh mục, bộ lọc, giỏ hàng localStorage và đặt hàng COD
+// LenLen.Official Store – Đồng bộ danh mục Shopee, liên kết mua hàng trực tiếp và giỏ hàng localStorage
 
 (function () {
-  const STORAGE_KEY = 'lenlen_cart_v1';
+  const STORAGE_KEY = 'lenlen_shopee_cart_v1';
   const SHIPPING_FEE = 25000;
   const FREESHIP_THRESHOLD = 300000;
 
@@ -16,7 +16,6 @@
   const cartDrawerEl = document.getElementById('cart-drawer');
   const cartBackdropEl = document.getElementById('cart-backdrop');
   const openCartBtn = document.getElementById('open-cart-btn');
-  const heroOpenCartBtn = document.getElementById('hero-open-cart');
   const closeCartBtn = document.getElementById('close-cart-btn');
 
   const freeshipBannerEl = document.getElementById('freeship-banner');
@@ -25,6 +24,7 @@
   const subtotalAmountEl = document.getElementById('subtotal-amount');
   const shippingAmountEl = document.getElementById('shipping-amount');
   const totalAmountEl = document.getElementById('total-amount');
+  const cartGoShopeeEl = document.getElementById('cart-go-shopee');
 
   const checkoutFormEl = document.getElementById('checkout-form');
   const formErrorEl = document.getElementById('form-error');
@@ -34,13 +34,12 @@
   const closeSuccessBtn = document.getElementById('close-success-btn');
   const toastEl = document.getElementById('toast');
 
-  // Định dạng giá kiểu Việt Nam: 120.000đ
+  // Định dạng giá kiểu Việt Nam: 150.000đ
   function formatVND(amount) {
     const safeNumber = Math.max(0, Math.round(Number(amount) || 0));
     return safeNumber.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
   }
 
-  // Tránh chèn HTML thô từ dữ liệu người dùng nhập
   function escapeHtml(text) {
     return String(text)
       .replace(/&/g, '&amp;')
@@ -98,64 +97,97 @@
   // Cập nhật số lượng trên các nút lọc
   function updateCategoryCounts() {
     const allCount = PRODUCTS.length;
-    const decorCount = PRODUCTS.filter((p) => p.category === 'Decor').length;
-    const giadungCount = PRODUCTS.filter((p) => p.category === 'Gia dụng').length;
+    const decorCount = PRODUCTS.filter((p) => p.category === 'Decor & Quà tặng').length;
+    const tuiCount = PRODUCTS.filter((p) => p.category === 'Túi len').length;
 
     const countAllEl = document.getElementById('count-all');
     const countDecorEl = document.getElementById('count-decor');
-    const countGiadungEl = document.getElementById('count-giadung');
+    const countTuiEl = document.getElementById('count-tui');
 
     if (countAllEl) countAllEl.textContent = String(allCount);
     if (countDecorEl) countDecorEl.textContent = String(decorCount);
-    if (countGiadungEl) countGiadungEl.textContent = String(giadungCount);
+    if (countTuiEl) countTuiEl.textContent = String(tuiCount);
   }
 
-  // Hiển thị danh sách sản phẩm theo bộ lọc
+  // Hiển thị danh sách sản phẩm đồng bộ từ Shopee
   function renderProducts() {
     const filtered = activeCategory === 'Tất cả'
       ? PRODUCTS
       : PRODUCTS.filter((product) => product.category === activeCategory);
 
     productGridEl.innerHTML = filtered
-      .map(
-        (product) => `
+      .map((product) => {
+        const discountPct =
+          product.originalPrice && product.originalPrice > product.price
+            ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+            : 0;
+
+        const thumbContent = product.image
+          ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" class="product-thumb-img">`
+          : `<span class="product-emoji" role="img" aria-label="${escapeHtml(product.name)}">${product.emoji}</span>
+             <span class="product-watermark">LenLen Official</span>`;
+
+        const variantTag =
+          Array.isArray(product.variants) && product.variants.length > 0
+            ? `<span class="meta-pill meta-pill-variant">Phân loại: ${escapeHtml(product.variants.join(' • '))}</span>`
+            : '';
+
+        return `
           <article class="product-card">
-            <div class="product-thumb" style="background-color: ${product.bgColor};">
-              <span class="product-cat-tag" style="color: ${product.accentColor};">${escapeHtml(product.category)}</span>
-              <span class="product-emoji" role="img" aria-label="${escapeHtml(product.name)}">${product.emoji}</span>
-            </div>
+            <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="product-thumb-link" aria-label="Xem ${escapeHtml(product.name)} trên Shopee">
+              <div class="product-thumb" style="background-color: ${product.bgColor};">
+                <span class="product-cat-tag" style="color: ${product.accentColor};">${escapeHtml(product.category)}</span>
+                ${discountPct > 0 ? `<span class="discount-badge">-${discountPct}%</span>` : ''}
+                ${thumbContent}
+              </div>
+            </a>
             <div class="product-body">
-              <h3 class="product-name">${escapeHtml(product.name)}</h3>
+              <h3 class="product-name">
+                <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer">
+                  ${escapeHtml(product.name)}
+                </a>
+              </h3>
               <p class="product-desc">${escapeHtml(product.shortDesc)}</p>
+              <div class="product-meta">
+                <span class="meta-pill">Còn ${product.stock} sản phẩm</span>
+                ${variantTag}
+              </div>
               <div class="product-footer">
-                <span class="product-price">${formatVND(product.price)}</span>
-                <button type="button" class="add-to-cart-btn" data-add-id="${escapeHtml(product.id)}">
-                  Thêm vào giỏ
-                </button>
+                <div class="price-row">
+                  <span class="product-price">${formatVND(product.price)}</span>
+                  ${product.originalPrice ? `<span class="product-old-price">${formatVND(product.originalPrice)}</span>` : ''}
+                </div>
+                <div class="product-btn-group">
+                  <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="buy-shopee-btn">
+                    🛍️ Mua trên Shopee ↗
+                  </a>
+                  <button type="button" class="add-to-cart-btn" data-add-id="${escapeHtml(product.id)}" title="Thêm vào giỏ tạm tính" aria-label="Thêm ${escapeHtml(product.name)} vào giỏ">
+                    + 🛒
+                  </button>
+                </div>
               </div>
             </div>
           </article>
-        `
-      )
+        `;
+      })
       .join('');
   }
 
-  // Hiển thị giỏ hàng và tính tiền
+  // Hiển thị giỏ hàng và liên kết Shopee tương ứng
   function renderCart() {
     const { subtotal, shipping, total, totalItems } = calculateTotals();
     cartCountEl.textContent = String(totalItems);
 
-    // Cập nhật thông báo miễn phí giao hàng
     if (subtotal === 0) {
       freeshipBannerEl.classList.remove('achieved');
-      freeshipBannerEl.innerHTML = `🚚 Phí giao hàng <strong>${formatVND(SHIPPING_FEE)}</strong> — Miễn phí cho đơn từ <strong>${formatVND(FREESHIP_THRESHOLD)}</strong>.`;
+      freeshipBannerEl.innerHTML = `🛍️ Bạn có thể bấm <strong>Mua trên Shopee</strong> ở từng sản phẩm để đặt trực tiếp, hoặc thêm vào giỏ để tính nhẩm chi phí.`;
     } else if (subtotal >= FREESHIP_THRESHOLD) {
       freeshipBannerEl.classList.add('achieved');
-      freeshipBannerEl.innerHTML = '🎉 Chúc mừng! Đơn hàng của bạn đã được <strong>miễn phí giao hàng (0đ)</strong>.';
+      freeshipBannerEl.innerHTML = '🎉 Đơn hàng từ <strong>300.000đ</strong> được <strong>miễn phí giao hàng (0đ)</strong>!';
     } else {
       const remaining = FREESHIP_THRESHOLD - subtotal;
       freeshipBannerEl.classList.remove('achieved');
-      freeshipBannerEl.innerHTML = `🚚 Mua thêm <strong>${formatVND(remaining)}</strong> để được <strong>miễn phí giao hàng</strong> (tiết kiệm ${formatVND(SHIPPING_FEE)}).`;
+      freeshipBannerEl.innerHTML = `🚚 Mua thêm <strong>${formatVND(remaining)}</strong> để đạt mức freeship <strong>${formatVND(FREESHIP_THRESHOLD)}</strong> (hoặc dùng mã Freeship trên Shopee).`;
     }
 
     if (cart.length === 0) {
@@ -163,7 +195,7 @@
         <div class="cart-empty">
           <div class="cart-empty-emoji" aria-hidden="true">🧶</div>
           <p>Giỏ hàng của bạn đang trống.</p>
-          <button type="button" class="btn btn-outline" id="empty-continue-btn">Chọn đồ len ngay</button>
+          <button type="button" class="btn btn-outline" id="empty-continue-btn">Xem 7 sản phẩm LenLen</button>
         </div>
       `;
       cartSummaryEl.classList.add('hidden');
@@ -177,16 +209,31 @@
       return;
     }
 
+    // Nếu giỏ chỉ có 1 sản phẩm -> nút mua Shopee trỏ thẳng sang đúng sản phẩm đó; nếu nhiều món -> trỏ sang gian hàng Shopee
+    if (cartGoShopeeEl) {
+      if (cart.length === 1) {
+        const onlyProduct = findProduct(cart[0].id);
+        cartGoShopeeEl.href = onlyProduct ? onlyProduct.shopeeUrl : SHOPEE_SHOP.url;
+        cartGoShopeeEl.textContent = '🛍️ Mua sản phẩm này trên Shopee ↗';
+      } else {
+        cartGoShopeeEl.href = SHOPEE_SHOP.url;
+        cartGoShopeeEl.textContent = '🛍️ Mua các món này trên Gian Hàng Shopee ↗';
+      }
+    }
+
     cartItemsEl.innerHTML = cart
       .map((entry) => {
         const product = findProduct(entry.id);
         if (!product) return '';
         const lineTotal = product.price * entry.quantity;
+        const thumbHtml = product.image
+          ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}">`
+          : product.emoji;
 
         return `
           <div class="cart-item">
             <div class="cart-item-thumb" style="background-color: ${product.bgColor};" aria-hidden="true">
-              ${product.emoji}
+              ${thumbHtml}
             </div>
             <div>
               <div class="cart-item-top">
@@ -195,7 +242,12 @@
                   Xóa
                 </button>
               </div>
-              <div class="cart-item-price">Đơn giá: ${formatVND(product.price)}</div>
+              <div class="cart-item-price">
+                <span>Đơn giá: ${formatVND(product.price)}</span>
+                <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="cart-item-shopee-link">
+                  Mở Shopee ↗
+                </a>
+              </div>
               <div class="cart-item-controls">
                 <div class="qty-stepper" aria-label="Điều chỉnh số lượng">
                   <button type="button" class="qty-btn" data-dec-id="${escapeHtml(product.id)}" aria-label="Giảm số lượng">−</button>
@@ -312,7 +364,6 @@
     return `LL-${yy}${mm}${dd}-${randomPart}`;
   }
 
-  // Kiểm tra số điện thoại Việt Nam cơ bản
   function isValidVietnamPhone(phone) {
     const cleaned = phone.replace(/[\s.-]/g, '');
     return /^(0|\+84)\d{9,10}$/.test(cleaned);
@@ -373,7 +424,6 @@
       <p><strong>Tổng thanh toán (COD):</strong> <strong>${formatVND(total)}</strong></p>
     `;
 
-    // Xóa giỏ hàng & làm mới biểu mẫu sau khi đặt thành công
     clearCart();
     checkoutFormEl.reset();
     closeCartDrawer();
@@ -426,9 +476,6 @@
   });
 
   openCartBtn.addEventListener('click', openCartDrawer);
-  if (heroOpenCartBtn) {
-    heroOpenCartBtn.addEventListener('click', openCartDrawer);
-  }
   closeCartBtn.addEventListener('click', closeCartDrawer);
   cartBackdropEl.addEventListener('click', closeCartDrawer);
   checkoutFormEl.addEventListener('submit', handleCheckoutSubmit);
