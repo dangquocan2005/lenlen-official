@@ -170,31 +170,45 @@
   <div id="cart-backdrop" class="backdrop hidden" aria-hidden="true"></div>
   <aside id="cart-drawer" class="cart-drawer" aria-label="Giỏ hàng LenLen.Official" aria-hidden="true" inert>
     <div class="drawer-header">
-      <div><h2>Giỏ hàng của bạn</h2><p class="drawer-note">Đặt trực tiếp trên Shopee hoặc gửi đơn COD tại TP.HCM</p></div>
+      <div><h2>Giỏ hàng của bạn</h2><p class="drawer-note">Chọn voucher &amp; thanh toán COD, VietQR, MoMo, ZaloPay hoặc Shopee</p></div>
       <button type="button" id="close-cart-btn" class="icon-close" aria-label="Đóng giỏ hàng">✕</button>
     </div>
     <div class="drawer-body">
       <div id="freeship-banner" class="freeship-banner"></div>
       <div id="cart-items" class="cart-items"></div>
+      <div id="voucher-section" class="cart-voucher-box hidden">
+        <div class="cart-voucher-head"><h3>🎟️ Mã giảm giá / Voucher</h3></div>
+        <div class="voucher-input-row">
+          <label for="voucher-input" class="sr-only">Nhập mã voucher</label>
+          <input type="text" id="voucher-input" placeholder="Nhập mã: LENLEN15, LENLEN30, LENLEN10, FREESHIP" autocomplete="off">
+          <button type="button" id="apply-voucher-btn" class="voucher-apply-btn">Áp dụng</button>
+        </div>
+        <p id="voucher-feedback" class="voucher-feedback hidden" role="status"></p>
+        <div id="voucher-list" class="cart-voucher-list"></div>
+      </div>
       <div id="cart-summary" class="cart-summary hidden">
         <div class="summary-row"><span>Tạm tính</span><strong id="subtotal-amount">0đ</strong></div>
+        <div id="voucher-discount-row" class="summary-row discount-row hidden"><span id="voucher-discount-label">Ưu đãi Voucher</span><strong id="voucher-discount-amount">-0đ</strong></div>
         <div class="summary-row"><span>Phí giao hàng</span><strong id="shipping-amount">Theo cước Grab thực tế</strong></div>
         <div class="summary-row summary-total"><span>Tổng thanh toán</span><strong id="total-amount">0đ</strong></div>
         <a id="cart-go-shopee" href="https://shopee.vn/vananh020405" target="_blank" rel="noopener noreferrer" class="btn btn-shopee btn-full cart-shopee-cta">🛍️ Mua ngay trên Gian Hàng Shopee ↗</a>
       </div>
       <form id="checkout-form" class="checkout-form hidden" novalidate>
-        <h3>Hoặc tạo mã đặt hàng COD (TP.HCM)</h3>
+        <h3>Đặt hàng trực tiếp (Chọn hình thức thanh toán)</h3>
         <div class="form-field"><label for="customer-name">Họ tên <span class="req">*</span></label><input type="text" id="customer-name" required autocomplete="name" placeholder="Ví dụ: Nguyễn Minh Anh"></div>
         <div class="form-field"><label for="customer-phone">Số điện thoại <span class="req">*</span></label><input type="tel" id="customer-phone" inputmode="tel" required autocomplete="tel" placeholder="Ví dụ: 0374157416"></div>
         <div class="form-field"><label for="customer-address">Địa chỉ giao hàng <span class="req">*</span></label><textarea id="customer-address" rows="2" required autocomplete="street-address" placeholder="Số nhà, tên đường, phường/xã, quận/huyện, TP.HCM"></textarea></div>
         <div class="form-field"><label for="customer-note">Ghi chú (phân loại, gói quà/thiệp, giờ nhận...)</label><input type="text" id="customer-note" placeholder="Ví dụ: Gói quà tặng kèm thiệp sinh nhật"></div>
         <div class="payment-box">
-          <span class="payment-title">Phương thức thanh toán</span>
-          <label class="payment-option"><input type="radio" name="paymentMethod" value="COD" checked><span><strong>Thanh toán khi nhận hàng (COD)</strong><small>Đơn trên 300.000đ freeship; đơn từ 300.000đ trở xuống tính phí theo cước book Grab thực tế.</small></span></label>
+          <span class="payment-title">Chọn phương thức thanh toán</span>
+          <div id="payment-options-list" class="payment-options-list">
+            <label class="payment-option active"><input type="radio" name="paymentMethod" value="COD" checked><span><strong>💵 Thanh toán khi nhận hàng (COD)</strong><small>Kiểm tra hàng rồi thanh toán tiền mặt trực tiếp cho shipper.</small></span></label>
+          </div>
+          <div id="payment-guide-box" class="payment-guide-box"></div>
         </div>
         <label class="consent-box"><input type="checkbox" id="consent-checkbox" required><span>Tôi đồng ý cho cửa hàng dùng thông tin này để giao hàng <span class="req">*</span></span></label>
         <div id="form-error" class="form-error hidden" role="alert"></div>
-        <button type="submit" class="btn btn-outline btn-full">Tạo mã đơn COD</button>
+        <button type="submit" id="checkout-submit-btn" class="btn btn-outline btn-full">Xác nhận đặt hàng (COD)</button>
       </form>
     </div>
   </aside>

@@ -185,3 +185,83 @@ const PRODUCTS = [
     shopeeUrl: 'https://shopee.vn/product/105731591/49873146848'
   }
 ];
+
+// Kho Voucher ưu đãi cho khách hàng lựa chọn trực tiếp trên website
+const VOUCHERS = [
+  {
+    code: 'LENLEN15',
+    badge: 'Giảm 15K',
+    title: 'Giảm 15.000đ cho đơn từ 150.000đ',
+    desc: 'Áp dụng tất cả sản phẩm len handmade tại LenLen.Official.',
+    type: 'fixed',
+    value: 15000,
+    minOrder: 150000
+  },
+  {
+    code: 'LENLEN30',
+    badge: 'Giảm 30K',
+    title: 'Giảm 30.000đ cho đơn từ 300.000đ',
+    desc: 'Ưu đãi đặt bó hoa len, túi len hoặc mua combo quà tặng.',
+    type: 'fixed',
+    value: 30000,
+    minOrder: 300000
+  },
+  {
+    code: 'LENLEN10',
+    badge: 'Giảm 10%',
+    title: 'Giảm 10% (tối đa 50.000đ) cho đơn từ 400.000đ',
+    desc: 'Tiết kiệm lớn hơn cho đơn túi len phô mai hoặc đơn nhiều món.',
+    type: 'percent',
+    value: 10,
+    maxDiscount: 50000,
+    minOrder: 400000
+  },
+  {
+    code: 'FREESHIP',
+    badge: 'Freeship',
+    title: 'Miễn phí giao hàng cho đơn từ 250.000đ',
+    desc: 'Hỗ trợ miễn phí cước Grab nội thành sớm hơn mốc mặc định 300.000đ.',
+    type: 'freeship',
+    value: 0,
+    minOrder: 250000
+  }
+];
+
+// Các phương thức thanh toán hỗ trợ khách hàng lựa chọn
+const PAYMENT_METHODS = [
+  {
+    id: 'COD',
+    icon: '💵',
+    label: 'Thanh toán khi nhận hàng (COD)',
+    shortDesc: 'Kiểm tra hàng rồi thanh toán tiền mặt trực tiếp cho shipper.',
+    guide: 'Bạn thanh toán tiền mặt khi nhận hàng tại TP.HCM. Đơn trên 300.000đ (hoặc dùng mã FREESHIP từ 250.000đ) được miễn phí ship.'
+  },
+  {
+    id: 'BANK_TRANSFER',
+    icon: '🏦',
+    label: 'Chuyển khoản ngân hàng (VietQR)',
+    shortDesc: 'Chuyển khoản 24/7 không mất phí, ưu tiên xử lý & giao nhanh.',
+    guide: 'Sau khi tạo mã đơn hàng, bạn gửi mã đơn qua Zalo 0374 157 416 hoặc Fanpage Facebook để shop gửi mã VietQR xác nhận (không thu thông tin thẻ trên web).'
+  },
+  {
+    id: 'MOMO',
+    icon: '📱',
+    label: 'Ví điện tử MoMo',
+    shortDesc: 'Thanh toán nhanh qua ví MoMo theo SĐT shop 0374 157 416.',
+    guide: 'Mở ứng dụng MoMo chuyển khoản tới SĐT 0374 157 416 với nội dung ghi rõ Mã đơn hàng (LL-...) rồi gửi ảnh biên lai qua Zalo để shop xác nhận ngay.'
+  },
+  {
+    id: 'ZALOPAY',
+    icon: '💙',
+    label: 'Ví điện tử ZaloPay',
+    shortDesc: 'Chuyển nhanh hoặc quét QR qua ZaloPay (SĐT 0374 157 416).',
+    guide: 'Thanh toán qua ví ZaloPay tới SĐT 0374 157 416 kèm nội dung Mã đơn hàng (LL-...), hoặc nhắn Zalo để nhận mã QR thanh toán trực tiếp.'
+  },
+  {
+    id: 'SHOPEEPAY',
+    icon: '🛍️',
+    label: 'ShopeePay / Thẻ / Trả góp qua Shopee',
+    shortDesc: 'Thanh toán bằng ShopeePay, thẻ ATM/Visa & áp thêm voucher sàn Shopee.',
+    guide: 'Sau khi tạo mã tham chiếu, bạn bấm nút "Mở Gian Hàng Shopee" để thanh toán bằng ShopeePay, thẻ ngân hàng và kết hợp mã Freeship Xtra trên Shopee @vananh020405.'
+  }
+];
