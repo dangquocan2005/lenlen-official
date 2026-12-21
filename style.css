@@ -53,7 +53,9 @@ textarea {
 }
 
 .container {
-  width: min(1160px, 100% - 32px);
+  width: 100%;
+  max-width: none;
+  padding-inline: clamp(16px, 3vw, 48px);
   margin-inline: auto;
 }
 
@@ -2157,6 +2159,129 @@ textarea {
     font-size: 0.88rem;
   }
 
+  .feature-grid,
+  .contact-channel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ===== CHẾ ĐỘ TOÀN MÀN HÌNH (FULL SCREEN LAYOUT) ===== */
+html,
+body {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.top-shopee-bar {
+  width: 100%;
+  padding-inline: clamp(16px, 3vw, 48px);
+}
+
+.header-inner {
+  min-height: 74px;
+  gap: clamp(12px, 2vw, 28px);
+}
+
+.main-nav {
+  gap: 10px clamp(10px, 1.4vw, 22px);
+}
+
+.hero-banner {
+  min-height: calc(100svh - 112px);
+  display: flex;
+  align-items: center;
+  padding: clamp(36px, 5vh, 68px) 0;
+}
+
+.hero-grid,
+.page-hero-grid,
+.menu-hero-inner,
+.location-info-card {
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+  gap: clamp(24px, 3.5vw, 56px);
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 3.4vw, 3.1rem);
+}
+
+.hero-desc {
+  max-width: 72ch;
+  font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+}
+
+.section {
+  padding: clamp(44px, 5.5vh, 72px) 0;
+}
+
+.product-grid {
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+}
+
+.menu-list {
+  grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+  gap: clamp(16px, 1.8vw, 22px);
+}
+
+.policy-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.policy-detail-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+}
+
+.feature-grid,
+.contact-channel-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+}
+
+.cart-drawer {
+  width: min(520px, 100%);
+}
+
+@media (max-width: 1024px) {
+  .hero-banner {
+    min-height: auto;
+    display: block;
+    padding: 32px 0;
+  }
+
+  .hero-grid,
+  .page-hero-grid,
+  .menu-hero-inner,
+  .location-info-card,
+  .policy-grid,
+  .policy-detail-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-grid,
+  .contact-channel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .product-grid,
+  .menu-list,
   .feature-grid,
   .contact-channel-grid {
     grid-template-columns: 1fr;
