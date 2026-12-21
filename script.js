@@ -1,4 +1,4 @@
-// LenLen.Official Store – Đồng bộ danh mục Shopee, liên kết mua hàng trực tiếp và giỏ hàng localStorage
+// LenLen.Official Store – Xử lý Trang chủ, Trang Menu (tìm kiếm/lọc/sắp xếp), liên kết Shopee và giỏ hàng localStorage
 
 (function () {
   const STORAGE_KEY = 'lenlen_shopee_cart_v1';
@@ -6,11 +6,18 @@
   const FREESHIP_THRESHOLD = 300000;
 
   let activeCategory = 'Tất cả';
+  let searchQuery = '';
+  let sortMode = 'default';
   let cart = loadCart();
   let toastTimer = null;
 
-  // Phần tử giao diện
+  // Phần tử giao diện (hỗ trợ cả index.html và menu.html)
   const productGridEl = document.getElementById('product-grid');
+  const menuSectionsEl = document.getElementById('menu-sections');
+  const menuTableBodyEl = document.getElementById('menu-table-body');
+  const menuSearchEl = document.getElementById('menu-search');
+  const menuSortEl = document.getElementById('menu-sort');
+
   const filterButtons = document.querySelectorAll('.filter-btn');
   const cartCountEl = document.getElementById('cart-count');
   const cartDrawerEl = document.getElementById('cart-drawer');
@@ -47,6 +54,16 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  // Chuẩn hóa tiếng Việt không dấu để tìm kiếm linh hoạt trên trang Menu
+  function normalizeText(text) {
+    return String(text || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .trim();
   }
 
   function findProduct(productId) {
@@ -109,12 +126,35 @@
     if (countTuiEl) countTuiEl.textContent = String(tuiCount);
   }
 
-  // Hiển thị danh sách sản phẩm đồng bộ từ Shopee
-  function renderProducts() {
-    const filtered = activeCategory === 'Tất cả'
-      ? PRODUCTS
+  function getFilteredProducts() {
+    let list = activeCategory === 'Tất cả'
+      ? PRODUCTS.slice()
       : PRODUCTS.filter((product) => product.category === activeCategory);
 
+    if (searchQuery) {
+      const q = normalizeText(searchQuery);
+      list = list.filter((product) => {
+        const haystack = normalizeText(
+          `${product.name} ${product.category} ${product.shortDesc} ${(product.variants || []).join(' ')}`
+        );
+        return haystack.includes(q);
+      });
+    }
+
+    if (sortMode === 'price-asc') {
+      list.sort((a, b) => a.price - b.price);
+    } else if (sortMode === 'price-desc') {
+      list.sort((a, b) => b.price - a.price);
+    }
+
+    return list;
+  }
+
+  // Hiển thị lưới sản phẩm trên Trang chủ (index.html)
+  function renderProducts() {
+    if (!productGridEl) return;
+
+    const filtered = getFilteredProducts();
     productGridEl.innerHTML = filtered
       .map((product) => {
         const discountPct =
@@ -173,8 +213,140 @@
       .join('');
   }
 
+  // Hiển thị danh sách phân nhóm và bảng giá trên Trang Menu (menu.html)
+  function renderMenuPage() {
+    if (!menuSectionsEl) return;
+
+    const filtered = getFilteredProducts();
+
+    if (filtered.length === 0) {
+      menuSectionsEl.innerHTML = `
+        <div class="menu-empty">
+          <div class="cart-empty-emoji" aria-hidden="true">🔍</div>
+          <p>Không tìm thấy sản phẩm phù hợp với từ khóa "<strong>${escapeHtml(searchQuery)}</strong>".</p>
+        </div>
+      `;
+    } else {
+      const categoryOrder = ['Decor & Quà tặng', 'Túi len'];
+      const groupsToRender =
+        activeCategory === 'Tất cả'
+          ? categoryOrder.filter((cat) => filtered.some((p) => p.category === cat))
+          : [activeCategory];
+
+      menuSectionsEl.innerHTML = groupsToRender
+        .map((categoryName) => {
+          const items = filtered.filter((p) => p.category === categoryName);
+          if (items.length === 0) return '';
+
+          const groupIcon = categoryName === 'Túi len' ? '👜' : '🌸';
+          const itemsHtml = items
+            .map((product) => {
+              const discountPct =
+                product.originalPrice && product.originalPrice > product.price
+                  ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+                  : 0;
+
+              const thumbHtml = product.image
+                ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}">`
+                : `<span class="product-emoji">${product.emoji}</span>`;
+
+              const variantBadge =
+                Array.isArray(product.variants) && product.variants.length > 0
+                  ? `<span class="meta-pill meta-pill-variant">${escapeHtml(product.variants.join(' • '))}</span>`
+                  : '';
+
+              return `
+                <article class="menu-item-card">
+                  <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="menu-item-thumb" style="background-color: ${product.bgColor};">
+                    ${discountPct > 0 ? `<span class="discount-badge">-${discountPct}%</span>` : ''}
+                    ${thumbHtml}
+                  </a>
+                  <div class="menu-item-info">
+                    <h3 class="menu-item-title">
+                      <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer">
+                        ${escapeHtml(product.name)}
+                      </a>
+                    </h3>
+                    <p class="menu-item-desc">${escapeHtml(product.shortDesc)}</p>
+                    <div class="product-meta">
+                      <span class="meta-pill">Còn ${product.stock}</span>
+                      ${variantBadge}
+                    </div>
+                    <div class="menu-item-bottom">
+                      <div class="price-row">
+                        <span class="product-price">${formatVND(product.price)}</span>
+                        ${product.originalPrice ? `<span class="product-old-price">${formatVND(product.originalPrice)}</span>` : ''}
+                      </div>
+                      <div class="menu-item-actions">
+                        <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="menu-buy-btn">
+                          Mua Shopee ↗
+                        </a>
+                        <button type="button" class="menu-cart-btn" data-add-id="${escapeHtml(product.id)}" aria-label="Thêm ${escapeHtml(product.name)} vào giỏ">
+                          + Giỏ
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              `;
+            })
+            .join('');
+
+          return `
+            <section class="menu-group">
+              <div class="menu-group-header">
+                <h2>${groupIcon} ${escapeHtml(categoryName)}</h2>
+                <span class="menu-group-count">${items.length} sản phẩm</span>
+              </div>
+              <div class="menu-list">
+                ${itemsHtml}
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+    }
+
+    // Cập nhật bảng giá tóm tắt nhanh
+    if (menuTableBodyEl) {
+      menuTableBodyEl.innerHTML = filtered
+        .map((product, index) => {
+          const noteText =
+            Array.isArray(product.variants) && product.variants.length > 0
+              ? `Còn ${product.stock} (${product.variants.join(', ')})`
+              : `Còn ${product.stock} sản phẩm`;
+
+          return `
+            <tr>
+              <td>${index + 1}</td>
+              <td><strong>${escapeHtml(product.name)}</strong></td>
+              <td>${escapeHtml(product.category)}</td>
+              <td>${escapeHtml(noteText)}</td>
+              <td class="table-price">
+                ${formatVND(product.price)}
+                ${product.originalPrice ? `<span class="table-old-price">${formatVND(product.originalPrice)}</span>` : ''}
+              </td>
+              <td>
+                <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="table-shopee-btn">
+                  Mua Shopee ↗
+                </a>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+  }
+
+  function renderCatalog() {
+    renderProducts();
+    renderMenuPage();
+  }
+
   // Hiển thị giỏ hàng và liên kết Shopee tương ứng
   function renderCart() {
+    if (!cartCountEl || !cartItemsEl) return;
+
     const { subtotal, shipping, total, totalItems } = calculateTotals();
     cartCountEl.textContent = String(totalItems);
 
@@ -209,7 +381,6 @@
       return;
     }
 
-    // Nếu giỏ chỉ có 1 sản phẩm -> nút mua Shopee trỏ thẳng sang đúng sản phẩm đó; nếu nhiều món -> trỏ sang gian hàng Shopee
     if (cartGoShopeeEl) {
       if (cart.length === 1) {
         const onlyProduct = findProduct(cart[0].id);
@@ -318,6 +489,7 @@
 
   // Mở / đóng ngăn kéo giỏ hàng
   function openCartDrawer() {
+    if (!cartDrawerEl || !cartBackdropEl) return;
     cartDrawerEl.classList.add('open');
     cartDrawerEl.setAttribute('aria-hidden', 'false');
     cartBackdropEl.classList.remove('hidden');
@@ -325,16 +497,18 @@
   }
 
   function closeCartDrawer() {
+    if (!cartDrawerEl || !cartBackdropEl) return;
     cartDrawerEl.classList.remove('open');
     cartDrawerEl.setAttribute('aria-hidden', 'true');
     cartBackdropEl.classList.add('hidden');
-    if (orderSuccessModalEl.classList.contains('hidden')) {
+    if (!orderSuccessModalEl || orderSuccessModalEl.classList.contains('hidden')) {
       document.body.style.overflow = '';
     }
   }
 
   // Thông báo nhanh
   function showToast(message) {
+    if (!toastEl) return;
     toastEl.textContent = message;
     toastEl.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
@@ -343,18 +517,18 @@
     }, 2400);
   }
 
-  // Lỗi form
   function showFormError(message) {
+    if (!formErrorEl) return;
     formErrorEl.textContent = message;
     formErrorEl.classList.remove('hidden');
   }
 
   function hideFormError() {
+    if (!formErrorEl) return;
     formErrorEl.textContent = '';
     formErrorEl.classList.add('hidden');
   }
 
-  // Sinh mã đơn hàng dạng LL-YYMMDD-XXXX
   function generateOrderCode() {
     const now = new Date();
     const yy = String(now.getFullYear()).slice(-2);
@@ -369,7 +543,6 @@
     return /^(0|\+84)\d{9,10}$/.test(cleaned);
   }
 
-  // Xử lý đặt hàng COD
   function handleCheckoutSubmit(event) {
     event.preventDefault();
     hideFormError();
@@ -433,6 +606,7 @@
   }
 
   function closeSuccessModal() {
+    if (!orderSuccessModalEl) return;
     orderSuccessModalEl.classList.add('hidden');
     document.body.style.overflow = '';
   }
@@ -446,52 +620,71 @@
         b.classList.toggle('active', isCurrent);
         b.setAttribute('aria-selected', String(isCurrent));
       });
-      renderProducts();
+      renderCatalog();
     });
   });
 
-  productGridEl.addEventListener('click', (event) => {
+  if (menuSearchEl) {
+    menuSearchEl.addEventListener('input', (event) => {
+      searchQuery = event.target.value || '';
+      renderMenuPage();
+    });
+  }
+
+  if (menuSortEl) {
+    menuSortEl.addEventListener('change', (event) => {
+      sortMode = event.target.value || 'default';
+      renderMenuPage();
+    });
+  }
+
+  document.addEventListener('click', (event) => {
     const addBtn = event.target.closest('[data-add-id]');
-    if (!addBtn) return;
-    addToCart(addBtn.dataset.addId);
-  });
-
-  cartItemsEl.addEventListener('click', (event) => {
-    const incBtn = event.target.closest('[data-inc-id]');
-    if (incBtn) {
-      updateQuantity(incBtn.dataset.incId, 1);
-      return;
-    }
-
-    const decBtn = event.target.closest('[data-dec-id]');
-    if (decBtn) {
-      updateQuantity(decBtn.dataset.decId, -1);
-      return;
-    }
-
-    const removeBtn = event.target.closest('[data-remove-id]');
-    if (removeBtn) {
-      removeFromCart(removeBtn.dataset.removeId);
+    if (addBtn) {
+      addToCart(addBtn.dataset.addId);
     }
   });
 
-  openCartBtn.addEventListener('click', openCartDrawer);
-  closeCartBtn.addEventListener('click', closeCartDrawer);
-  cartBackdropEl.addEventListener('click', closeCartDrawer);
-  checkoutFormEl.addEventListener('submit', handleCheckoutSubmit);
-  closeSuccessBtn.addEventListener('click', closeSuccessModal);
+  if (cartItemsEl) {
+    cartItemsEl.addEventListener('click', (event) => {
+      const incBtn = event.target.closest('[data-inc-id]');
+      if (incBtn) {
+        updateQuantity(incBtn.dataset.incId, 1);
+        return;
+      }
 
-  orderSuccessModalEl.addEventListener('click', (event) => {
-    if (event.target === orderSuccessModalEl) {
-      closeSuccessModal();
-    }
-  });
+      const decBtn = event.target.closest('[data-dec-id]');
+      if (decBtn) {
+        updateQuantity(decBtn.dataset.decId, -1);
+        return;
+      }
+
+      const removeBtn = event.target.closest('[data-remove-id]');
+      if (removeBtn) {
+        removeFromCart(removeBtn.dataset.removeId);
+      }
+    });
+  }
+
+  if (openCartBtn) openCartBtn.addEventListener('click', openCartDrawer);
+  if (closeCartBtn) closeCartBtn.addEventListener('click', closeCartDrawer);
+  if (cartBackdropEl) cartBackdropEl.addEventListener('click', closeCartDrawer);
+  if (checkoutFormEl) checkoutFormEl.addEventListener('submit', handleCheckoutSubmit);
+  if (closeSuccessBtn) closeSuccessBtn.addEventListener('click', closeSuccessModal);
+
+  if (orderSuccessModalEl) {
+    orderSuccessModalEl.addEventListener('click', (event) => {
+      if (event.target === orderSuccessModalEl) {
+        closeSuccessModal();
+      }
+    });
+  }
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
-      if (!orderSuccessModalEl.classList.contains('hidden')) {
+      if (orderSuccessModalEl && !orderSuccessModalEl.classList.contains('hidden')) {
         closeSuccessModal();
-      } else if (cartDrawerEl.classList.contains('open')) {
+      } else if (cartDrawerEl && cartDrawerEl.classList.contains('open')) {
         closeCartDrawer();
       }
     }
@@ -499,6 +692,6 @@
 
   // Khởi chạy ban đầu
   updateCategoryCounts();
-  renderProducts();
+  renderCatalog();
   renderCart();
 })();
