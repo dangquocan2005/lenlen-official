@@ -42,4 +42,5 @@
 - [Giới thiệu](https://lenlen-official.vercel.app/gioi-thieu.html): Câu chuyện LenLen.Official từ tháng 08/2026 và giá trị thủ công.
 - [Sản phẩm & Bảng giá](https://lenlen-official.vercel.app/san-pham.html): Tìm kiếm, lọc nhóm, sắp xếp giá và bảng giá 7 sản phẩm đồng bộ Shopee.
 - [Chính sách & FAQ](https://lenlen-official.vercel.app/chinh-sach.html): Chính sách giao hàng Grab/Shopee, đổi trả 7 ngày, hướng dẫn giặt len Milk Cotton và câu hỏi thường gặp.
+- [Cẩm nang đồ len](https://lenlen-official.vercel.app/cam-nang.html): Gợi ý quà tặng đồ len handmade TP.HCM theo ngân sách (150.000đ – 400.000đ) và mẹo chăm sóc len Milk Cotton bền phom.
 - [Liên hệ](https://lenlen-official.vercel.app/lien-he.html): SĐT/Zalo, Email, Facebook, Shopee, địa chỉ và giờ hỗ trợ.
