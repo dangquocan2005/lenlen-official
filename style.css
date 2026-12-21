@@ -2185,3 +2185,213 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+/* ===== HỘP THOẠI CHI TIẾT SẢN PHẨM (PRODUCT DETAIL MODAL) ===== */
+.product-detail-card {
+  width: min(860px, 100%);
+  max-height: 92dvh;
+  overflow-y: auto;
+  background-color: var(--surface);
+  border-radius: 20px;
+  padding: clamp(18px, 2.5vw, 28px);
+  text-align: left;
+  position: relative;
+  box-shadow: var(--shadow-md);
+}
+
+.detail-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(18px, 2.4vw, 28px);
+  align-items: start;
+}
+
+.detail-media {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1 / 1;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.detail-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-category-pill {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--shopee);
+  background-color: var(--shopee-soft);
+  border: 1px solid #f2b9ac;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+
+.detail-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  line-height: 1.3;
+  color: #523226;
+  padding-right: 36px;
+}
+
+.detail-price-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.detail-price {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--shopee);
+}
+
+.detail-stock {
+  margin-left: auto;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--success);
+  background-color: var(--success-soft);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.detail-variants {
+  margin-bottom: 14px;
+}
+
+.detail-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #523226;
+  margin-bottom: 6px;
+}
+
+.variant-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.variant-choice-btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.variant-choice-btn.active {
+  border-color: var(--shopee);
+  background-color: var(--shopee-soft);
+  color: var(--shopee);
+}
+
+.detail-specs {
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  font-size: 0.89rem;
+}
+
+.detail-spec-row {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.detail-spec-row + .detail-spec-row {
+  margin-top: 7px;
+  padding-top: 7px;
+  border-top: 1px dashed var(--border);
+}
+
+.detail-spec-row strong {
+  color: #523226;
+}
+
+.detail-highlights {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  font-size: 0.89rem;
+  color: var(--text-muted);
+}
+
+.detail-highlights li + li {
+  margin-top: 5px;
+}
+
+.detail-qty-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.detail-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.product-detail-trigger {
+  cursor: pointer;
+}
+
+.detail-link-hint {
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--shopee);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+}
+
+.detail-link-hint:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-media {
+    max-width: 300px;
+    margin-inline: auto;
+  }
+
+  .detail-actions {
+    grid-template-columns: 1fr;
+  }
+}

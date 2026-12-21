@@ -1,4 +1,4 @@
-// LenLen.Official Store – Xử lý Trang chủ, Trang Sản phẩm/Menu, liên kết Shopee, giỏ hàng localStorage & tối ưu tiếp cận
+// LenLen.Official Store – Xử lý Trang chủ, Trang Sản phẩm, Hộp thoại Chi tiết sản phẩm (mô tả & chất liệu), liên kết Shopee và giỏ hàng localStorage
 
 (function () {
   const STORAGE_KEY = 'lenlen_shopee_cart_v1';
@@ -9,6 +9,12 @@
   let sortMode = 'default';
   let cart = loadCart();
   let toastTimer = null;
+
+  // Trạng thái hộp thoại chi tiết sản phẩm
+  let activeDetailProductId = null;
+  let activeDetailVariant = '';
+  let activeDetailQty = 1;
+  let lastTriggerEl = null;
 
   const productGridEl = document.getElementById('product-grid');
   const menuSectionsEl = document.getElementById('menu-sections');
@@ -38,6 +44,29 @@
   const orderRecapEl = document.getElementById('order-recap');
   const closeSuccessBtn = document.getElementById('close-success-btn');
   const toastEl = document.getElementById('toast');
+
+  // Phần tử hộp thoại chi tiết sản phẩm
+  const detailModalEl = document.getElementById('product-detail-modal');
+  const detailCloseBtn = document.getElementById('close-detail-btn');
+  const detailImgEl = document.getElementById('detail-img');
+  const detailMediaBoxEl = document.getElementById('detail-media-box');
+  const detailDiscountEl = document.getElementById('detail-discount');
+  const detailCategoryEl = document.getElementById('detail-category');
+  const detailTitleEl = document.getElementById('detail-title');
+  const detailPriceEl = document.getElementById('detail-price');
+  const detailOldPriceEl = document.getElementById('detail-old-price');
+  const detailStockEl = document.getElementById('detail-stock');
+  const detailVariantsWrapEl = document.getElementById('detail-variants-wrap');
+  const detailVariantsListEl = document.getElementById('detail-variants-list');
+  const detailMaterialEl = document.getElementById('detail-material');
+  const detailSizeEl = document.getElementById('detail-size');
+  const detailCareEl = document.getElementById('detail-care');
+  const detailHighlightsEl = document.getElementById('detail-highlights');
+  const detailQtyValueEl = document.getElementById('detail-qty-value');
+  const detailQtyDecBtn = document.getElementById('detail-qty-dec');
+  const detailQtyIncBtn = document.getElementById('detail-qty-inc');
+  const detailShopeeLinkEl = document.getElementById('detail-shopee-link');
+  const detailAddCartBtn = document.getElementById('detail-add-cart-btn');
 
   function formatVND(amount) {
     const safeNumber = Math.max(0, Math.round(Number(amount) || 0));
@@ -127,7 +156,7 @@
       const q = normalizeText(searchQuery);
       list = list.filter((product) => {
         const haystack = normalizeText(
-          `${product.name} ${product.category} ${product.shortDesc} ${(product.variants || []).join(' ')}`
+          `${product.name} ${product.category} ${product.shortDesc} ${product.material || ''} ${(product.variants || []).join(' ')}`
         );
         return haystack.includes(q);
       });
@@ -167,7 +196,7 @@
 
         return `
           <article class="product-card">
-            <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="product-thumb-link" aria-label="Xem ${escapeHtml(product.name)} trên Shopee">
+            <a href="${escapeHtml(product.shopeeUrl)}" data-detail-id="${escapeHtml(product.id)}" class="product-thumb-link product-detail-trigger" aria-label="Xem chi tiết ${escapeHtml(product.name)}">
               <div class="product-thumb" style="background-color: ${product.bgColor};">
                 <span class="product-cat-tag" style="color: ${product.accentColor};">${escapeHtml(product.category)}</span>
                 ${discountPct > 0 ? `<span class="discount-badge">-${discountPct}%</span>` : ''}
@@ -176,7 +205,7 @@
             </a>
             <div class="product-body">
               <h3 class="product-name">
-                <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer">
+                <a href="${escapeHtml(product.shopeeUrl)}" data-detail-id="${escapeHtml(product.id)}" class="product-detail-trigger">
                   ${escapeHtml(product.name)}
                 </a>
               </h3>
@@ -185,7 +214,10 @@
                 <span class="meta-pill">Còn ${product.stock} sản phẩm</span>
                 ${variantTag}
               </div>
-              <div class="product-footer">
+              <button type="button" class="detail-link-hint" data-detail-id="${escapeHtml(product.id)}">
+                Xem mô tả &amp; chất liệu →
+              </button>
+              <div class="product-footer" style="margin-top: 10px;">
                 <div class="price-row">
                   <span class="product-price">${formatVND(product.price)}</span>
                   ${product.originalPrice ? `<span class="product-old-price">${formatVND(product.originalPrice)}</span>` : ''}
@@ -251,13 +283,13 @@
 
               return `
                 <article class="menu-item-card">
-                  <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="menu-item-thumb" style="background-color: ${product.bgColor};">
+                  <a href="${escapeHtml(product.shopeeUrl)}" data-detail-id="${escapeHtml(product.id)}" class="menu-item-thumb product-detail-trigger" style="background-color: ${product.bgColor};" aria-label="Xem chi tiết ${escapeHtml(product.name)}">
                     ${discountPct > 0 ? `<span class="discount-badge">-${discountPct}%</span>` : ''}
                     ${thumbHtml}
                   </a>
                   <div class="menu-item-info">
                     <h3 class="menu-item-title">
-                      <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer">
+                      <a href="${escapeHtml(product.shopeeUrl)}" data-detail-id="${escapeHtml(product.id)}" class="product-detail-trigger">
                         ${escapeHtml(product.name)}
                       </a>
                     </h3>
@@ -266,6 +298,9 @@
                       <span class="meta-pill">Còn ${product.stock}</span>
                       ${variantBadge}
                     </div>
+                    <button type="button" class="detail-link-hint" data-detail-id="${escapeHtml(product.id)}">
+                      Xem mô tả &amp; chất liệu →
+                    </button>
                     <div class="menu-item-bottom">
                       <div class="price-row">
                         <span class="product-price">${formatVND(product.price)}</span>
@@ -312,7 +347,11 @@
           return `
             <tr>
               <td>${index + 1}</td>
-              <td><strong>${escapeHtml(product.name)}</strong></td>
+              <td>
+                <a href="${escapeHtml(product.shopeeUrl)}" data-detail-id="${escapeHtml(product.id)}" class="inline-shopee-link product-detail-trigger">
+                  <strong>${escapeHtml(product.name)}</strong>
+                </a>
+              </td>
               <td>${escapeHtml(product.category)}</td>
               <td>${escapeHtml(noteText)}</td>
               <td class="table-price">
@@ -334,6 +373,104 @@
   function renderCatalog() {
     renderProducts();
     renderMenuPage();
+  }
+
+  // Mở hộp thoại Chi tiết sản phẩm (mô tả, chất liệu, link Shopee, nút thêm giỏ)
+  function openProductDetail(productId, triggerEl) {
+    const product = findProduct(productId);
+    if (!product || !detailModalEl) return;
+
+    activeDetailProductId = product.id;
+    activeDetailQty = 1;
+    activeDetailVariant = Array.isArray(product.variants) && product.variants.length > 0 ? product.variants[0] : '';
+    lastTriggerEl = triggerEl || document.activeElement;
+
+    if (detailMediaBoxEl) detailMediaBoxEl.style.backgroundColor = product.bgColor || '#fffaf7';
+    if (detailImgEl) {
+      detailImgEl.src = product.image || product.imageSmall;
+      detailImgEl.alt = product.name;
+    }
+
+    const discountPct =
+      product.originalPrice && product.originalPrice > product.price
+        ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+        : 0;
+    if (detailDiscountEl) {
+      if (discountPct > 0) {
+        detailDiscountEl.textContent = `-${discountPct}%`;
+        detailDiscountEl.classList.remove('hidden');
+      } else {
+        detailDiscountEl.classList.add('hidden');
+      }
+    }
+
+    if (detailCategoryEl) detailCategoryEl.textContent = product.category;
+    if (detailTitleEl) detailTitleEl.textContent = product.name;
+    if (detailPriceEl) detailPriceEl.textContent = formatVND(product.price);
+    if (detailOldPriceEl) {
+      if (product.originalPrice) {
+        detailOldPriceEl.textContent = formatVND(product.originalPrice);
+        detailOldPriceEl.classList.remove('hidden');
+      } else {
+        detailOldPriceEl.textContent = '';
+        detailOldPriceEl.classList.add('hidden');
+      }
+    }
+    if (detailStockEl) detailStockEl.textContent = `Còn ${product.stock} sản phẩm`;
+
+    // Phân loại sản phẩm (nếu có)
+    if (detailVariantsWrapEl && detailVariantsListEl) {
+      if (Array.isArray(product.variants) && product.variants.length > 0) {
+        detailVariantsWrapEl.classList.remove('hidden');
+        detailVariantsListEl.innerHTML = product.variants
+          .map(
+            (v, idx) =>
+              `<button type="button" class="variant-choice-btn${idx === 0 ? ' active' : ''}" data-variant="${escapeHtml(v)}">${escapeHtml(v)}</button>`
+          )
+          .join('');
+      } else {
+        detailVariantsWrapEl.classList.add('hidden');
+        detailVariantsListEl.innerHTML = '';
+      }
+    }
+
+    if (detailMaterialEl) detailMaterialEl.textContent = product.material || 'Len Milk Cotton mềm mại, đan móc thủ công 100%.';
+    if (detailSizeEl) detailSizeEl.textContent = product.size || 'Nhỏ gọn, vừa vặn tiện lợi.';
+    if (detailCareEl) detailCareEl.textContent = product.care || 'Ngâm nước mát pha nước giặt dịu nhẹ, bóp nhẹ, không chà hay vò.';
+
+    if (detailHighlightsEl) {
+      const bullets = Array.isArray(product.highlights) && product.highlights.length > 0
+        ? product.highlights
+        : [product.shortDesc];
+      detailHighlightsEl.innerHTML = bullets.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
+    }
+
+    if (detailQtyValueEl) detailQtyValueEl.textContent = String(activeDetailQty);
+    if (detailShopeeLinkEl) detailShopeeLinkEl.href = product.shopeeUrl;
+
+    detailModalEl.removeAttribute('inert');
+    detailModalEl.setAttribute('aria-hidden', 'false');
+    detailModalEl.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    if (detailCloseBtn) detailCloseBtn.focus();
+  }
+
+  function closeProductDetail() {
+    if (!detailModalEl) return;
+    detailModalEl.classList.add('hidden');
+    detailModalEl.setAttribute('aria-hidden', 'true');
+    detailModalEl.setAttribute('inert', '');
+    activeDetailProductId = null;
+
+    if (
+      (!cartDrawerEl || !cartDrawerEl.classList.contains('open')) &&
+      (!orderSuccessModalEl || orderSuccessModalEl.classList.contains('hidden'))
+    ) {
+      document.body.style.overflow = '';
+    }
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+    }
   }
 
   function renderCart() {
@@ -434,20 +571,22 @@
     checkoutFormEl.classList.remove('hidden');
   }
 
-  function addToCart(productId) {
+  function addToCart(productId, qtyToAdd, variantLabel) {
     const product = findProduct(productId);
     if (!product) return;
+    const count = Math.max(1, Math.floor(Number(qtyToAdd) || 1));
 
     const existing = cart.find((item) => item.id === productId);
     if (existing) {
-      existing.quantity += 1;
+      existing.quantity += count;
     } else {
-      cart.push({ id: productId, quantity: 1 });
+      cart.push({ id: productId, quantity: count });
     }
 
     saveCart();
     renderCart();
-    showToast(`Đã thêm "${product.name}" vào giỏ hàng`);
+    const extra = variantLabel ? ` (${variantLabel})` : '';
+    showToast(`Đã thêm ${count} "${product.name}"${extra} vào giỏ hàng`);
   }
 
   function updateQuantity(productId, delta) {
@@ -491,7 +630,10 @@
     cartDrawerEl.setAttribute('aria-hidden', 'true');
     cartDrawerEl.setAttribute('inert', '');
     cartBackdropEl.classList.add('hidden');
-    if (!orderSuccessModalEl || orderSuccessModalEl.classList.contains('hidden')) {
+    if (
+      (!orderSuccessModalEl || orderSuccessModalEl.classList.contains('hidden')) &&
+      (!detailModalEl || detailModalEl.classList.contains('hidden'))
+    ) {
       document.body.style.overflow = '';
     }
     if (openCartBtn) openCartBtn.focus();
@@ -601,6 +743,7 @@
     document.body.style.overflow = '';
   }
 
+  // Gắn sự kiện bộ lọc, tìm kiếm, sắp xếp
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCategory = btn.dataset.category || 'Tất cả';
@@ -627,12 +770,64 @@
     });
   }
 
+  // Click toàn trang: mở chi tiết sản phẩm hoặc thêm nhanh vào giỏ
   document.addEventListener('click', (event) => {
+    const detailTrigger = event.target.closest('[data-detail-id]');
+    if (detailTrigger && detailModalEl) {
+      event.preventDefault();
+      openProductDetail(detailTrigger.dataset.detailId, detailTrigger);
+      return;
+    }
+
     const addBtn = event.target.closest('[data-add-id]');
     if (addBtn) {
-      addToCart(addBtn.dataset.addId);
+      addToCart(addBtn.dataset.addId, 1);
     }
   });
+
+  // Sự kiện bên trong hộp thoại Chi tiết sản phẩm
+  if (detailVariantsListEl) {
+    detailVariantsListEl.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-variant]');
+      if (!btn) return;
+      activeDetailVariant = btn.dataset.variant || '';
+      detailVariantsListEl.querySelectorAll('.variant-choice-btn').forEach((b) => {
+        b.classList.toggle('active', b === btn);
+      });
+    });
+  }
+
+  if (detailQtyDecBtn) {
+    detailQtyDecBtn.addEventListener('click', () => {
+      activeDetailQty = Math.max(1, activeDetailQty - 1);
+      if (detailQtyValueEl) detailQtyValueEl.textContent = String(activeDetailQty);
+    });
+  }
+
+  if (detailQtyIncBtn) {
+    detailQtyIncBtn.addEventListener('click', () => {
+      activeDetailQty += 1;
+      if (detailQtyValueEl) detailQtyValueEl.textContent = String(activeDetailQty);
+    });
+  }
+
+  if (detailAddCartBtn) {
+    detailAddCartBtn.addEventListener('click', () => {
+      if (!activeDetailProductId) return;
+      addToCart(activeDetailProductId, activeDetailQty, activeDetailVariant);
+      closeProductDetail();
+      openCartDrawer();
+    });
+  }
+
+  if (detailCloseBtn) detailCloseBtn.addEventListener('click', closeProductDetail);
+  if (detailModalEl) {
+    detailModalEl.addEventListener('click', (event) => {
+      if (event.target === detailModalEl) {
+        closeProductDetail();
+      }
+    });
+  }
 
   if (cartItemsEl) {
     cartItemsEl.addEventListener('click', (event) => {
@@ -671,7 +866,9 @@
 
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') {
-      if (orderSuccessModalEl && !orderSuccessModalEl.classList.contains('hidden')) {
+      if (detailModalEl && !detailModalEl.classList.contains('hidden')) {
+        closeProductDetail();
+      } else if (orderSuccessModalEl && !orderSuccessModalEl.classList.contains('hidden')) {
         closeSuccessModal();
       } else if (cartDrawerEl && cartDrawerEl.classList.contains('open')) {
         closeCartDrawer();
@@ -679,9 +876,11 @@
     }
   });
 
-  // Đảm bảo ngăn kéo đóng luôn có inert khi tải trang
   if (cartDrawerEl && !cartDrawerEl.classList.contains('open')) {
     cartDrawerEl.setAttribute('inert', '');
+  }
+  if (detailModalEl && detailModalEl.classList.contains('hidden')) {
+    detailModalEl.setAttribute('inert', '');
   }
 
   updateCategoryCounts();
