@@ -1,0 +1,45 @@
+# LenLen.Official Store
+
+> LenLen.Official – Trao gửi yêu thương qua từng sản phẩm len handmade. Nhỏ xinh từ hình dáng, đặc biệt từ sự chăm chút.
+
+## Thông tin thương hiệu
+- Tên thương hiệu: LenLen.Official Store (tên gọi khác: LenLen.Official, LenLen)
+- Thời điểm phát triển: Từ tháng 08/2026
+- Lĩnh vực: Đồ len Milk Cotton đan móc thủ công 100% (Decor, Quà tặng, Túi len handmade)
+- Địa chỉ: 105/8/6 Thạnh Lộc 37, Phường An Phú Đông, TP.HCM (bán online tại TP.HCM và giao toàn quốc qua Shopee)
+- Số điện thoại / Zalo: 0374 157 416
+- Email: nguyenanhthu.ck2005@gmail.com
+- Giờ hỗ trợ: 08:00 – 20:00 hằng ngày (Thứ 2 – Chủ nhật)
+- Gian hàng Shopee chính thức: https://shopee.vn/vananh020405 (Shop ID: 105731591)
+- Fanpage Facebook chính thức: https://www.facebook.com/share/1GwcmdPScA/?mibextid=wwXIfr
+
+## Điểm nổi bật
+- Chất liệu: Ưu tiên sợi len Milk Cotton mềm mại, bền phom.
+- Thủ công 100%: Chú trọng từng mũi móc và chi tiết hoàn thiện.
+- Thiết kế theo yêu cầu: Nhận chọn màu, phối màu và kiểu dáng riêng theo sở thích.
+- Quà tặng: Hỗ trợ gói quà và thiệp chúc mừng miễn phí (theo chính sách áp dụng).
+
+## Danh mục 7 sản phẩm đang bán trên Shopee (150.000đ – 400.000đ)
+### Nhóm Decor & Quà tặng
+1. Móc Khóa Len Trái Đất Mặt Trời Quà Tặng — 150.000đ (2 phân loại: Vàng Mặt trời, Xanh Trái đất; tồn kho: 10) — https://shopee.vn/product/105731591/48923102109
+2. Bó Hoa Len Handmade Phong Cách Trung Hoa 3 Màu (40cm) — 259.000đ (giá gốc 310.000đ, giảm 16%; SKU: LL-HL-TQ-NVT-40; tồn kho: 25) — https://shopee.vn/product/105731591/54272940611
+3. Vịt Bông Len Handmade Đội Nón Hồng – Thú Nhồi Bông Len Cute — 280.000đ (tồn kho: 25) — https://shopee.vn/product/105731591/45373167183
+4. Bó Hoa Cẩm Tú Cầu Đính Ngọc Màu Hồng Len Handmade — 350.000đ (tồn kho: 10) — https://shopee.vn/product/105731591/40237451876
+
+### Nhóm Túi len
+5. Túi Len Hoa Cúc Trắng Nhụy Vàng Nàng Thơ Size 20cm — 200.000đ (tồn kho: 3) — https://shopee.vn/product/105731591/49223084951
+6. Túi Len Đựng Điện Thoại Quái Vật Một Mắt Đeo Chéo Mini (20×16cm) — 215.000đ (tồn kho: 5) — https://shopee.vn/product/105731591/49873146848
+7. Túi Len Handmade Phô Mai Màu Hồng – LenLen Official Store — 400.000đ (tồn kho: 25) — https://shopee.vn/product/105731591/54273093991
+
+## Chính sách & Hướng dẫn bảo quản
+- Giao hàng TP.HCM trực tiếp: Phí ship tính đúng theo cước book Grab thực tế; miễn phí giao hàng (Freeship) cho đơn hàng trên 300.000đ.
+- Giao hàng toàn quốc: Đặt trực tiếp qua Shopee @vananh020405.
+- Đổi trả 7 ngày: Hỗ trợ đổi trả trong 7 ngày khi sản phẩm lỗi/sai mẫu/hư hại vận chuyển; yêu cầu bắt buộc quay video xuyên suốt quá trình khui hàng.
+- Hướng dẫn giặt đồ len Milk Cotton: Ngâm trong nước pha nước giặt dịu nhẹ, bóp nhẹ bằng tay và xả sạch; tuyệt đối không chà xát, không vò mạnh, không giặt máy; phơi phẳng nơi thoáng gió.
+
+## Các trang chính trên website
+- [Trang chủ](https://lenlen-official.vercel.app/): Giới thiệu thương hiệu, 4 điểm khác biệt và 7 sản phẩm nổi bật.
+- [Giới thiệu](https://lenlen-official.vercel.app/gioi-thieu.html): Câu chuyện LenLen.Official từ tháng 08/2026 và giá trị thủ công.
+- [Sản phẩm & Bảng giá](https://lenlen-official.vercel.app/san-pham.html): Tìm kiếm, lọc nhóm, sắp xếp giá và bảng giá 7 sản phẩm đồng bộ Shopee.
+- [Chính sách & FAQ](https://lenlen-official.vercel.app/chinh-sach.html): Chính sách giao hàng Grab/Shopee, đổi trả 7 ngày, hướng dẫn giặt len Milk Cotton và câu hỏi thường gặp.
+- [Liên hệ](https://lenlen-official.vercel.app/lien-he.html): SĐT/Zalo, Email, Facebook, Shopee, địa chỉ và giờ hỗ trợ.
