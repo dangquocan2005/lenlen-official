@@ -1,9 +1,8 @@
-// LenLen.Official Store – Xử lý Trang chủ, Trang Menu (tìm kiếm/lọc/sắp xếp), liên kết Shopee và giỏ hàng localStorage
+// LenLen.Official Store – Xử lý Trang chủ, Trang Sản phẩm/Menu (tìm kiếm/lọc/sắp xếp), liên kết Shopee và giỏ hàng localStorage
 
 (function () {
   const STORAGE_KEY = 'lenlen_shopee_cart_v1';
-  const SHIPPING_FEE = 25000;
-  const FREESHIP_THRESHOLD = 300000;
+  const FREESHIP_THRESHOLD = 300000; // Đơn trên 300.000đ miễn phí giao hàng; dưới/bằng tính theo cước book Grab thực tế
 
   let activeCategory = 'Tất cả';
   let searchQuery = '';
@@ -11,7 +10,6 @@
   let cart = loadCart();
   let toastTimer = null;
 
-  // Phần tử giao diện (hỗ trợ cả index.html và menu.html)
   const productGridEl = document.getElementById('product-grid');
   const menuSectionsEl = document.getElementById('menu-sections');
   const menuTableBodyEl = document.getElementById('menu-table-body');
@@ -41,7 +39,6 @@
   const closeSuccessBtn = document.getElementById('close-success-btn');
   const toastEl = document.getElementById('toast');
 
-  // Định dạng giá kiểu Việt Nam: 150.000đ
   function formatVND(amount) {
     const safeNumber = Math.max(0, Math.round(Number(amount) || 0));
     return safeNumber.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ';
@@ -56,7 +53,6 @@
       .replace(/'/g, '&#39;');
   }
 
-  // Chuẩn hóa tiếng Việt không dấu để tìm kiếm linh hoạt trên trang Menu
   function normalizeText(text) {
     return String(text || '')
       .toLowerCase()
@@ -70,7 +66,6 @@
     return PRODUCTS.find((item) => item.id === productId);
   }
 
-  // Đọc & lưu giỏ hàng bằng localStorage
   function loadCart() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -97,21 +92,18 @@
     }
   }
 
-  // Tính tạm tính, phí giao hàng và tổng tiền
   function calculateTotals() {
     const subtotal = cart.reduce((sum, entry) => {
       const product = findProduct(entry.id);
       return product ? sum + product.price * entry.quantity : sum;
     }, 0);
 
-    const shipping = subtotal === 0 ? 0 : subtotal >= FREESHIP_THRESHOLD ? 0 : SHIPPING_FEE;
-    const total = subtotal + shipping;
+    const isFreeship = subtotal > FREESHIP_THRESHOLD;
     const totalItems = cart.reduce((sum, entry) => sum + entry.quantity, 0);
 
-    return { subtotal, shipping, total, totalItems };
+    return { subtotal, isFreeship, totalItems };
   }
 
-  // Cập nhật số lượng trên các nút lọc
   function updateCategoryCounts() {
     const allCount = PRODUCTS.length;
     const decorCount = PRODUCTS.filter((p) => p.category === 'Decor & Quà tặng').length;
@@ -201,7 +193,7 @@
                   <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="buy-shopee-btn">
                     🛍️ Mua trên Shopee ↗
                   </a>
-                  <button type="button" class="add-to-cart-btn" data-add-id="${escapeHtml(product.id)}" title="Thêm vào giỏ tạm tính" aria-label="Thêm ${escapeHtml(product.name)} vào giỏ">
+                  <button type="button" class="add-to-cart-btn" data-add-id="${escapeHtml(product.id)}" title="Thêm vào giỏ" aria-label="Thêm ${escapeHtml(product.name)} vào giỏ">
                     + 🛒
                   </button>
                 </div>
@@ -213,7 +205,7 @@
       .join('');
   }
 
-  // Hiển thị danh sách phân nhóm và bảng giá trên Trang Menu (menu.html)
+  // Hiển thị danh sách phân nhóm & bảng giá trên trang Sản phẩm (san-pham.html)
   function renderMenuPage() {
     if (!menuSectionsEl) return;
 
@@ -307,7 +299,6 @@
         .join('');
     }
 
-    // Cập nhật bảng giá tóm tắt nhanh
     if (menuTableBodyEl) {
       menuTableBodyEl.innerHTML = filtered
         .map((product, index) => {
@@ -343,23 +334,22 @@
     renderMenuPage();
   }
 
-  // Hiển thị giỏ hàng và liên kết Shopee tương ứng
   function renderCart() {
     if (!cartCountEl || !cartItemsEl) return;
 
-    const { subtotal, shipping, total, totalItems } = calculateTotals();
+    const { subtotal, isFreeship, totalItems } = calculateTotals();
     cartCountEl.textContent = String(totalItems);
 
     if (subtotal === 0) {
       freeshipBannerEl.classList.remove('achieved');
-      freeshipBannerEl.innerHTML = `🛍️ Bạn có thể bấm <strong>Mua trên Shopee</strong> ở từng sản phẩm để đặt trực tiếp, hoặc thêm vào giỏ để tính nhẩm chi phí.`;
-    } else if (subtotal >= FREESHIP_THRESHOLD) {
+      freeshipBannerEl.innerHTML = `🛵 Đơn trên <strong>${formatVND(FREESHIP_THRESHOLD)}</strong> được <strong>miễn phí giao hàng</strong> (dưới mức này tính đúng theo cước book Grab thực tế).`;
+    } else if (isFreeship) {
       freeshipBannerEl.classList.add('achieved');
-      freeshipBannerEl.innerHTML = '🎉 Đơn hàng từ <strong>300.000đ</strong> được <strong>miễn phí giao hàng (0đ)</strong>!';
+      freeshipBannerEl.innerHTML = `🎉 Chúc mừng! Đơn hàng trên <strong>${formatVND(FREESHIP_THRESHOLD)}</strong> của bạn được <strong>miễn phí giao hàng (0đ)</strong>.`;
     } else {
-      const remaining = FREESHIP_THRESHOLD - subtotal;
+      const remaining = FREESHIP_THRESHOLD + 1000 - subtotal;
       freeshipBannerEl.classList.remove('achieved');
-      freeshipBannerEl.innerHTML = `🚚 Mua thêm <strong>${formatVND(remaining)}</strong> để đạt mức freeship <strong>${formatVND(FREESHIP_THRESHOLD)}</strong> (hoặc dùng mã Freeship trên Shopee).`;
+      freeshipBannerEl.innerHTML = `🛵 Mua thêm từ <strong>${formatVND(Math.max(1000, remaining))}</strong> (đơn trên ${formatVND(FREESHIP_THRESHOLD)}) để được <strong>Freeship</strong> — hiện tại phí ship tính theo cước book Grab thực tế.`;
     }
 
     if (cart.length === 0) {
@@ -367,17 +357,12 @@
         <div class="cart-empty">
           <div class="cart-empty-emoji" aria-hidden="true">🧶</div>
           <p>Giỏ hàng của bạn đang trống.</p>
-          <button type="button" class="btn btn-outline" id="empty-continue-btn">Xem 7 sản phẩm LenLen</button>
+          <a href="san-pham.html" class="btn btn-outline">Xem 7 sản phẩm LenLen</a>
         </div>
       `;
       cartSummaryEl.classList.add('hidden');
       checkoutFormEl.classList.add('hidden');
       hideFormError();
-
-      const emptyBtn = document.getElementById('empty-continue-btn');
-      if (emptyBtn) {
-        emptyBtn.addEventListener('click', closeCartDrawer);
-      }
       return;
     }
 
@@ -434,18 +419,18 @@
       .join('');
 
     subtotalAmountEl.textContent = formatVND(subtotal);
-    if (shipping === 0) {
+    if (isFreeship) {
       shippingAmountEl.innerHTML = '<span class="free-tag">Miễn phí (0đ)</span>';
+      totalAmountEl.textContent = formatVND(subtotal);
     } else {
-      shippingAmountEl.textContent = formatVND(shipping);
+      shippingAmountEl.textContent = 'Theo cước Grab thực tế';
+      totalAmountEl.textContent = `${formatVND(subtotal)} + cước Grab`;
     }
-    totalAmountEl.textContent = formatVND(total);
 
     cartSummaryEl.classList.remove('hidden');
     checkoutFormEl.classList.remove('hidden');
   }
 
-  // Thao tác giỏ hàng
   function addToCart(productId) {
     const product = findProduct(productId);
     if (!product) return;
@@ -487,7 +472,6 @@
     renderCart();
   }
 
-  // Mở / đóng ngăn kéo giỏ hàng
   function openCartDrawer() {
     if (!cartDrawerEl || !cartBackdropEl) return;
     cartDrawerEl.classList.add('open');
@@ -506,7 +490,6 @@
     }
   }
 
-  // Thông báo nhanh
   function showToast(message) {
     if (!toastEl) return;
     toastEl.textContent = message;
@@ -582,7 +565,7 @@
       return;
     }
 
-    const { subtotal, shipping, total, totalItems } = calculateTotals();
+    const { subtotal, isFreeship, totalItems } = calculateTotals();
     const orderCode = generateOrderCode();
 
     orderCodeEl.textContent = orderCode;
@@ -593,8 +576,8 @@
       ${note ? `<p><strong>Ghi chú:</strong> ${escapeHtml(note)}</p>` : ''}
       <p><strong>Số lượng:</strong> ${totalItems} sản phẩm</p>
       <p><strong>Tạm tính:</strong> ${formatVND(subtotal)}</p>
-      <p><strong>Phí giao hàng:</strong> ${shipping === 0 ? 'Miễn phí (0đ)' : formatVND(shipping)}</p>
-      <p><strong>Tổng thanh toán (COD):</strong> <strong>${formatVND(total)}</strong></p>
+      <p><strong>Phí giao hàng:</strong> ${isFreeship ? 'Miễn phí (đơn trên 300.000đ)' : 'Theo cước book Grab thực tế'}</p>
+      <p><strong>Tổng thanh toán (COD):</strong> <strong>${isFreeship ? formatVND(subtotal) : `${formatVND(subtotal)} + cước Grab`}</strong></p>
     `;
 
     clearCart();
@@ -611,7 +594,6 @@
     document.body.style.overflow = '';
   }
 
-  // Gắn sự kiện
   filterButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       activeCategory = btn.dataset.category || 'Tất cả';
@@ -690,7 +672,6 @@
     }
   });
 
-  // Khởi chạy ban đầu
   updateCategoryCounts();
   renderCatalog();
   renderCart();
