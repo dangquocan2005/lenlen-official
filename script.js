@@ -1,8 +1,8 @@
-// LenLen.Official Store – Xử lý Trang chủ, Trang Sản phẩm/Menu (tìm kiếm/lọc/sắp xếp), liên kết Shopee và giỏ hàng localStorage
+// LenLen.Official Store – Xử lý Trang chủ, Trang Sản phẩm/Menu, liên kết Shopee, giỏ hàng localStorage & tối ưu tiếp cận
 
 (function () {
   const STORAGE_KEY = 'lenlen_shopee_cart_v1';
-  const FREESHIP_THRESHOLD = 300000; // Đơn trên 300.000đ miễn phí giao hàng; dưới/bằng tính theo cước book Grab thực tế
+  const FREESHIP_THRESHOLD = 300000;
 
   let activeCategory = 'Tất cả';
   let searchQuery = '';
@@ -154,10 +154,11 @@
             ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
             : 0;
 
-        const thumbContent = product.image
-          ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}" class="product-thumb-img">`
-          : `<span class="product-emoji" role="img" aria-label="${escapeHtml(product.name)}">${product.emoji}</span>
-             <span class="product-watermark">LenLen Official</span>`;
+        const imgSmall = product.imageSmall || product.image;
+        const imgLarge = product.image || product.imageSmall;
+        const thumbContent = imgLarge
+          ? `<img src="${escapeHtml(imgSmall)}" srcset="${escapeHtml(imgSmall)} 360w, ${escapeHtml(imgLarge)} 640w" sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 300px" alt="${escapeHtml(product.name)}" width="640" height="640" loading="lazy" decoding="async" class="product-thumb-img">`
+          : `<span class="product-emoji" role="img" aria-label="${escapeHtml(product.name)}">${product.emoji}</span>`;
 
         const variantTag =
           Array.isArray(product.variants) && product.variants.length > 0
@@ -238,8 +239,9 @@
                   ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
                   : 0;
 
-              const thumbHtml = product.image
-                ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}">`
+              const imgSmall = product.imageSmall || product.image;
+              const thumbHtml = imgSmall
+                ? `<img src="${escapeHtml(imgSmall)}" alt="${escapeHtml(product.name)}" width="124" height="124" loading="lazy" decoding="async">`
                 : `<span class="product-emoji">${product.emoji}</span>`;
 
               const variantBadge =
@@ -382,8 +384,9 @@
         const product = findProduct(entry.id);
         if (!product) return '';
         const lineTotal = product.price * entry.quantity;
-        const thumbHtml = product.image
-          ? `<img src="${escapeHtml(product.image)}" alt="${escapeHtml(product.name)}">`
+        const imgSmall = product.imageSmall || product.image;
+        const thumbHtml = imgSmall
+          ? `<img src="${escapeHtml(imgSmall)}" alt="${escapeHtml(product.name)}" width="60" height="60" loading="lazy" decoding="async">`
           : product.emoji;
 
         return `
@@ -474,20 +477,24 @@
 
   function openCartDrawer() {
     if (!cartDrawerEl || !cartBackdropEl) return;
+    cartDrawerEl.removeAttribute('inert');
     cartDrawerEl.classList.add('open');
     cartDrawerEl.setAttribute('aria-hidden', 'false');
     cartBackdropEl.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
+    if (closeCartBtn) closeCartBtn.focus();
   }
 
   function closeCartDrawer() {
     if (!cartDrawerEl || !cartBackdropEl) return;
     cartDrawerEl.classList.remove('open');
     cartDrawerEl.setAttribute('aria-hidden', 'true');
+    cartDrawerEl.setAttribute('inert', '');
     cartBackdropEl.classList.add('hidden');
     if (!orderSuccessModalEl || orderSuccessModalEl.classList.contains('hidden')) {
       document.body.style.overflow = '';
     }
+    if (openCartBtn) openCartBtn.focus();
   }
 
   function showToast(message) {
@@ -671,6 +678,11 @@
       }
     }
   });
+
+  // Đảm bảo ngăn kéo đóng luôn có inert khi tải trang
+  if (cartDrawerEl && !cartDrawerEl.classList.contains('open')) {
+    cartDrawerEl.setAttribute('inert', '');
+  }
 
   updateCategoryCounts();
   renderCatalog();

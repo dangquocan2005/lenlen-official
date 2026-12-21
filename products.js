@@ -1,4 +1,4 @@
-// Thông tin gian hàng & 7 sản phẩm thật đồng bộ 100% hình ảnh, giá và link từ Shopee LenLen.Official Store
+// Thông tin gian hàng & 7 sản phẩm thật đồng bộ 100% từ Shopee LenLen.Official Store (kèm ảnh tối ưu đa kích thước)
 const SHOPEE_SHOP = {
   name: 'LenLen.Official Store',
   username: 'vananh020405',
@@ -18,9 +18,10 @@ const PRODUCTS = [
     variants: ['Vàng Mặt trời', 'Xanh Trái đất'],
     shortDesc: 'Móc khóa len móc tay hình Trái Đất & Mặt Trời biểu cảm dễ thương, có 2 phân loại Vàng Mặt trời và Xanh Trái đất.',
     emoji: '🌞',
-    image: 'assets/sp-48923102109.jpg',
+    imageSmall: 'assets/sp-48923102109-360.jpg',
+    image: 'assets/sp-48923102109-640.jpg',
     bgColor: '#FFF3D6',
-    accentColor: '#C85A32',
+    accentColor: '#9E3213',
     shopeeUrl: 'https://shopee.vn/product/105731591/48923102109'
   },
   {
@@ -33,9 +34,10 @@ const PRODUCTS = [
     variants: [],
     shortDesc: 'Bó hoa cẩm tú cầu móc len màu hồng pastel đính ngọc xinh xắn, giữ form bền đẹp, phù hợp làm quà tặng & trang trí.',
     emoji: '💐',
-    image: 'assets/sp-40237451876.jpg',
+    imageSmall: 'assets/sp-40237451876-360.jpg',
+    image: 'assets/sp-40237451876-640.jpg',
     bgColor: '#FCE6EF',
-    accentColor: '#C84B78',
+    accentColor: '#9E2B57',
     shopeeUrl: 'https://shopee.vn/product/105731591/40237451876'
   },
   {
@@ -49,9 +51,10 @@ const PRODUCTS = [
     variants: [],
     shortDesc: 'Bó hoa len handmade phong cách Trung Hoa phối 3 màu nâu – vàng – trắng sang trọng, chiều cao 40cm.',
     emoji: '🌻',
-    image: 'assets/sp-54272940611.jpg',
+    imageSmall: 'assets/sp-54272940611-360.jpg',
+    image: 'assets/sp-54272940611-640.jpg',
     bgColor: '#FFF1D9',
-    accentColor: '#B8741E',
+    accentColor: '#8B540D',
     shopeeUrl: 'https://shopee.vn/product/105731591/54272940611'
   },
   {
@@ -64,9 +67,10 @@ const PRODUCTS = [
     variants: [],
     shortDesc: 'Chú vịt bông len móc tay đội nón hồng siêu đáng yêu, chất len mềm mịn, thích hợp trang trí bàn học và làm quà.',
     emoji: '🐥',
-    image: 'assets/sp-45373167183.jpg',
+    imageSmall: 'assets/sp-45373167183-360.jpg',
+    image: 'assets/sp-45373167183-640.jpg',
     bgColor: '#FEF2DC',
-    accentColor: '#C77A28',
+    accentColor: '#945610',
     shopeeUrl: 'https://shopee.vn/product/105731591/45373167183'
   },
   {
@@ -79,9 +83,10 @@ const PRODUCTS = [
     variants: [],
     shortDesc: 'Túi len handmade họa tiết phô mai màu hồng siêu cưng, đan móc tỉ mỉ chắc tay, tạo điểm nhấn nổi bật khi đi chơi.',
     emoji: '👜',
-    image: 'assets/sp-54273093991.jpg',
+    imageSmall: 'assets/sp-54273093991-360.jpg',
+    image: 'assets/sp-54273093991-640.jpg',
     bgColor: '#FDE4EC',
-    accentColor: '#C24D73',
+    accentColor: '#9B2D52',
     shopeeUrl: 'https://shopee.vn/product/105731591/54273093991'
   },
   {
@@ -94,9 +99,10 @@ const PRODUCTS = [
     variants: [],
     shortDesc: 'Túi len hoa cúc trắng nhụy vàng phong cách nàng thơ nhẹ nhàng, kích thước 20cm gọn xinh, dễ phối đồ.',
     emoji: '🌼',
-    image: 'assets/sp-49223084951.jpg',
+    imageSmall: 'assets/sp-49223084951-360.jpg',
+    image: 'assets/sp-49223084951-640.jpg',
     bgColor: '#FFF8DF',
-    accentColor: '#B58916',
+    accentColor: '#825F08',
     shopeeUrl: 'https://shopee.vn/product/105731591/49223084951'
   },
   {
@@ -109,9 +115,10 @@ const PRODUCTS = [
     variants: [],
     shortDesc: 'Túi đeo chéo mini hình Quái Vật Một Mắt handmade cá tính, kích thước 20×16cm đựng vừa điện thoại và ví nhỏ.',
     emoji: '👾',
-    image: 'assets/sp-49873146848.jpg',
+    imageSmall: 'assets/sp-49873146848-360.jpg',
+    image: 'assets/sp-49873146848-640.jpg',
     bgColor: '#E8F3E8',
-    accentColor: '#3E7A4F',
+    accentColor: '#256138',
     shopeeUrl: 'https://shopee.vn/product/105731591/49873146848'
   }
 ];
