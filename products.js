@@ -1,10 +1,21 @@
-// Thông tin gian hàng & 7 sản phẩm thật đồng bộ 100% từ Shopee LenLen.Official Store (kèm mô tả & chất liệu chi tiết)
+// Thông tin cửa hàng & 7 sản phẩm thật LenLen.Official Store (kèm mô tả & chất liệu chi tiết)
+const SHOP_CHANNELS = {
+  name: 'LenLen.Official Store',
+  phone: '0374157416',
+  phoneDisplay: '0374 157 416',
+  email: 'nguyenanhthu.ck2005@gmail.com',
+  facebookUrl: 'https://www.facebook.com/share/1GwcmdPScA/?mibextid=wwXIfr',
+  websiteUrl: 'https://lenlen-official.vercel.app/'
+};
+
+// Lưu dự phòng thông tin Shopee (tạm tắt để tránh khách bấm vào trang đang bị Shopee khoá)
 const SHOPEE_SHOP = {
+  active: false,
   name: 'LenLen.Official Store',
   username: 'vananh020405',
   shopId: '105731591',
-  url: 'https://shopee.vn/vananh020405',
-  shopIdUrl: 'https://shopee.vn/shop/105731591'
+  url: 'https://www.facebook.com/share/1GwcmdPScA/?mibextid=wwXIfr',
+  backupShopeeUrl: 'https://shopee.vn/vananh020405'
 };
 
 const PRODUCTS = [
@@ -256,12 +267,5 @@ const PAYMENT_METHODS = [
     label: 'Ví điện tử ZaloPay',
     shortDesc: 'Chuyển nhanh hoặc quét QR qua ZaloPay (SĐT 0374 157 416).',
     guide: 'Thanh toán qua ví ZaloPay tới SĐT 0374 157 416 kèm nội dung Mã đơn hàng (LL-...), hoặc nhắn Zalo để nhận mã QR thanh toán trực tiếp.'
-  },
-  {
-    id: 'SHOPEEPAY',
-    icon: '🛍️',
-    label: 'ShopeePay / Thẻ / Trả góp qua Shopee',
-    shortDesc: 'Thanh toán bằng ShopeePay, thẻ ATM/Visa & áp thêm voucher sàn Shopee.',
-    guide: 'Sau khi tạo mã tham chiếu, bạn bấm nút "Mở Gian Hàng Shopee" để thanh toán bằng ShopeePay, thẻ ngân hàng và kết hợp mã Freeship Xtra trên Shopee @vananh020405.'
   }
 ];

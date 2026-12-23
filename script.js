@@ -281,7 +281,7 @@
 
         return `
           <article class="product-card">
-            <a href="${escapeHtml(product.shopeeUrl)}" data-detail-id="${escapeHtml(product.id)}" class="product-thumb-link product-detail-trigger" aria-label="Xem chi tiết ${escapeHtml(product.name)}">
+            <a href="#san-pham" data-detail-id="${escapeHtml(product.id)}" class="product-thumb-link product-detail-trigger" aria-label="Xem chi tiết ${escapeHtml(product.name)}">
               <div class="product-thumb" style="background-color: ${product.bgColor};">
                 <span class="product-cat-tag" style="color: ${product.accentColor};">${escapeHtml(product.category)}</span>
                 ${discountPct > 0 ? `<span class="discount-badge">-${discountPct}%</span>` : ''}
@@ -290,7 +290,7 @@
             </a>
             <div class="product-body">
               <h3 class="product-name">
-                <a href="${escapeHtml(product.shopeeUrl)}" data-detail-id="${escapeHtml(product.id)}" class="product-detail-trigger">
+                <a href="#san-pham" data-detail-id="${escapeHtml(product.id)}" class="product-detail-trigger">
                   ${escapeHtml(product.name)}
                 </a>
               </h3>
@@ -308,9 +308,9 @@
                   ${product.originalPrice ? `<span class="product-old-price">${formatVND(product.originalPrice)}</span>` : ''}
                 </div>
                 <div class="product-btn-group">
-                  <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="buy-shopee-btn">
-                    🛍️ Mua trên Shopee ↗
-                  </a>
+                  <button type="button" class="buy-shopee-btn" data-buy-now-id="${escapeHtml(product.id)}">
+                    🛒 Đặt mua ngay
+                  </button>
                   <button type="button" class="add-to-cart-btn" data-add-id="${escapeHtml(product.id)}" title="Thêm vào giỏ" aria-label="Thêm ${escapeHtml(product.name)} vào giỏ">
                     + 🛒
                   </button>
@@ -368,13 +368,13 @@
 
               return `
                 <article class="menu-item-card">
-                  <a href="${escapeHtml(product.shopeeUrl)}" data-detail-id="${escapeHtml(product.id)}" class="menu-item-thumb product-detail-trigger" style="background-color: ${product.bgColor};" aria-label="Xem chi tiết ${escapeHtml(product.name)}">
+                  <a href="#menu-sections" data-detail-id="${escapeHtml(product.id)}" class="menu-item-thumb product-detail-trigger" style="background-color: ${product.bgColor};" aria-label="Xem chi tiết ${escapeHtml(product.name)}">
                     ${discountPct > 0 ? `<span class="discount-badge">-${discountPct}%</span>` : ''}
                     ${thumbHtml}
                   </a>
                   <div class="menu-item-info">
                     <h3 class="menu-item-title">
-                      <a href="${escapeHtml(product.shopeeUrl)}" data-detail-id="${escapeHtml(product.id)}" class="product-detail-trigger">
+                      <a href="#menu-sections" data-detail-id="${escapeHtml(product.id)}" class="product-detail-trigger">
                         ${escapeHtml(product.name)}
                       </a>
                     </h3>
@@ -392,9 +392,9 @@
                         ${product.originalPrice ? `<span class="product-old-price">${formatVND(product.originalPrice)}</span>` : ''}
                       </div>
                       <div class="menu-item-actions">
-                        <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="menu-buy-btn">
-                          Mua Shopee ↗
-                        </a>
+                        <button type="button" class="menu-buy-btn" data-buy-now-id="${escapeHtml(product.id)}">
+                          Đặt mua ngay
+                        </button>
                         <button type="button" class="menu-cart-btn" data-add-id="${escapeHtml(product.id)}" aria-label="Thêm ${escapeHtml(product.name)} vào giỏ">
                           + Giỏ
                         </button>
@@ -433,7 +433,7 @@
             <tr>
               <td>${index + 1}</td>
               <td>
-                <a href="${escapeHtml(product.shopeeUrl)}" data-detail-id="${escapeHtml(product.id)}" class="inline-shopee-link product-detail-trigger">
+                <a href="#menu-sections" data-detail-id="${escapeHtml(product.id)}" class="inline-shopee-link product-detail-trigger">
                   <strong>${escapeHtml(product.name)}</strong>
                 </a>
               </td>
@@ -444,9 +444,9 @@
                 ${product.originalPrice ? `<span class="table-old-price">${formatVND(product.originalPrice)}</span>` : ''}
               </td>
               <td>
-                <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="table-shopee-btn">
-                  Mua Shopee ↗
-                </a>
+                <button type="button" class="table-shopee-btn" data-buy-now-id="${escapeHtml(product.id)}">
+                  🛒 Đặt ngay
+                </button>
               </td>
             </tr>
           `;
@@ -531,7 +531,9 @@
     }
 
     if (detailQtyValueEl) detailQtyValueEl.textContent = String(activeDetailQty);
-    if (detailShopeeLinkEl) detailShopeeLinkEl.href = product.shopeeUrl;
+    if (detailShopeeLinkEl) {
+      detailShopeeLinkEl.href = typeof SHOP_CHANNELS !== 'undefined' ? SHOP_CHANNELS.facebookUrl : 'https://www.facebook.com/share/1GwcmdPScA/?mibextid=wwXIfr';
+    }
 
     detailModalEl.removeAttribute('inert');
     detailModalEl.setAttribute('aria-hidden', 'false');
@@ -700,8 +702,7 @@
         COD: 'Xác nhận đặt hàng (COD)',
         BANK_TRANSFER: 'Tạo mã đơn & Chuyển khoản VietQR',
         MOMO: 'Tạo mã đơn & Thanh toán MoMo',
-        ZALOPAY: 'Tạo mã đơn & Thanh toán ZaloPay',
-        SHOPEEPAY: 'Tạo mã tham chiếu & Mở ShopeePay'
+        ZALOPAY: 'Tạo mã đơn & Thanh toán ZaloPay'
       };
       checkoutSubmitBtn.textContent = submitLabels[currentMethod.id] || 'Xác nhận & Tạo mã đơn hàng';
     }
@@ -752,15 +753,15 @@
     }
 
     if (cartGoShopeeEl) {
-      if (cart.length === 1) {
-        const onlyProduct = findProduct(cart[0].id);
-        cartGoShopeeEl.href = onlyProduct ? onlyProduct.shopeeUrl : SHOPEE_SHOP.url;
-        cartGoShopeeEl.textContent = '🛍️ Mua sản phẩm này trên Shopee ↗';
-      } else {
-        cartGoShopeeEl.href = SHOPEE_SHOP.url;
-        cartGoShopeeEl.textContent = '🛍️ Mua các món này trên Gian Hàng Shopee ↗';
-      }
+      cartGoShopeeEl.href = '#checkout-form';
+      cartGoShopeeEl.removeAttribute('target');
+      cartGoShopeeEl.removeAttribute('rel');
+      cartGoShopeeEl.textContent = '👇 Điền thông tin & Chọn thanh toán bên dưới';
     }
+
+    const fbChannelUrl = typeof SHOP_CHANNELS !== 'undefined'
+      ? SHOP_CHANNELS.facebookUrl
+      : 'https://www.facebook.com/share/1GwcmdPScA/?mibextid=wwXIfr';
 
     cartItemsEl.innerHTML = cart
       .map((entry) => {
@@ -790,8 +791,8 @@
               ${variantHtml}
               <div class="cart-item-price">
                 <span>Đơn giá: ${formatVND(product.price)}</span>
-                <a href="${escapeHtml(product.shopeeUrl)}" target="_blank" rel="noopener noreferrer" class="cart-item-shopee-link">
-                  Mở Shopee ↗
+                <a href="${escapeHtml(fbChannelUrl)}" target="_blank" rel="noopener noreferrer" class="cart-item-shopee-link">
+                  Hỏi phối màu ↗
                 </a>
               </div>
               <div class="cart-item-controls">
@@ -1089,6 +1090,14 @@
     if (detailTrigger && detailModalEl) {
       event.preventDefault();
       openProductDetail(detailTrigger.dataset.detailId, detailTrigger);
+      return;
+    }
+
+    const buyNowBtn = event.target.closest('[data-buy-now-id]');
+    if (buyNowBtn) {
+      event.preventDefault();
+      addToCart(buyNowBtn.dataset.buyNowId, 1);
+      openCartDrawer();
       return;
     }
 

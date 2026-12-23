@@ -710,12 +710,15 @@ select {
   gap: 6px;
   min-height: 40px;
   padding: 8px 12px;
+  border: none;
   border-radius: var(--radius-sm);
   background-color: var(--shopee);
   color: #ffffff;
+  font-family: inherit;
   font-weight: 700;
   font-size: 0.86rem;
   text-align: center;
+  cursor: pointer;
   transition: background-color 0.15s ease;
 }
 
@@ -1132,11 +1135,14 @@ select {
   justify-content: center;
   min-height: 36px;
   padding: 6px 12px;
+  border: none;
   border-radius: 8px;
   background-color: var(--shopee);
   color: #ffffff;
+  font-family: inherit;
   font-size: 0.82rem;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .menu-buy-btn:hover {
@@ -1271,9 +1277,11 @@ select {
   background-color: var(--shopee-soft);
   color: var(--shopee);
   border: 1px solid #ebb0a2;
+  font-family: inherit;
   font-size: 0.82rem;
   font-weight: 700;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .table-shopee-btn:hover {
