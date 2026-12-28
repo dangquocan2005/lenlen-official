@@ -1,9 +1,9 @@
-# LenLen.Official Store (Shopee: LenLen Handmade Store)
+# LenLenHandmadeStore (Shopee: LenLenHandmadeStore)
 
-> LenLen.Official – Trao gửi yêu thương qua từng sản phẩm len handmade. Nhỏ xinh từ hình dáng, đặc biệt từ sự chăm chút.
+> LenLenHandmadeStore – Trao gửi yêu thương qua từng sản phẩm len handmade. Nhỏ xinh từ hình dáng, đặc biệt từ sự chăm chút.
 
 ## Thông tin thương hiệu
-- Tên thương hiệu: LenLen.Official Store (Shopee: LenLen Handmade Store)
+- Tên thương hiệu: LenLenHandmadeStore (Shopee: LenLenHandmadeStore)
 - Thời điểm phát triển: Từ tháng 08/2026
 - Lĩnh vực: Đồ len Milk Cotton đan móc thủ công 100% (Decor, Quà tặng, Túi len handmade)
 - Địa chỉ: 105/8/6 Thạnh Lộc 37, Phường An Phú Đông, TP.HCM (bán online tại TP.HCM và giao toàn quốc qua Shopee)
@@ -35,14 +35,14 @@
 
 ## Chính sách & Hướng dẫn bảo quản
 - Giao hàng TP.HCM trực tiếp: Phí ship tính đúng theo cước book Grab thực tế; miễn phí giao hàng (Freeship) tự động cho đơn hàng trên 300.000đ (hoặc dùng mã FREESHIP cho đơn từ 250.000đ).
-- Giao hàng toàn quốc: Đặt trực tiếp qua Shopee LenLen Handmade Store (https://shopee.vn/9uwxp7ijb6).
+- Giao hàng toàn quốc: Đặt trực tiếp qua Shopee LenLenHandmadeStore (https://shopee.vn/9uwxp7ijb6).
 - Đổi trả 7 ngày: Hỗ trợ đổi trả trong 7 ngày khi sản phẩm lỗi/sai mẫu/hư hại vận chuyển; yêu cầu bắt buộc quay video xuyên suốt quá trình khui hàng.
 - Hướng dẫn giặt đồ len Milk Cotton: Ngâm trong nước pha nước giặt dịu nhẹ, bóp nhẹ bằng tay và xả sạch; tuyệt đối không chà xát, không vò mạnh, không giặt máy; phơi phẳng nơi thoáng gió.
 
 ## Các trang chính trên website
-- [Trang chủ](https://lenlen-official.vercel.app/): Giới thiệu thương hiệu, Kho Voucher, 4 điểm khác biệt và sản phẩm nổi bật liên kết Shopee.
-- [Giới thiệu](https://lenlen-official.vercel.app/gioi-thieu.html): Câu chuyện LenLen.Official từ tháng 08/2026 và giá trị thủ công.
-- [Sản phẩm & Bảng giá](https://lenlen-official.vercel.app/san-pham.html): Tìm kiếm, lọc nhóm, sắp xếp giá, xem mô tả chất liệu và mở thẳng từng sản phẩm trên Shopee.
-- [Chính sách & FAQ](https://lenlen-official.vercel.app/chinh-sach.html): Chính sách giao hàng, thanh toán, voucher, đổi trả 7 ngày, hướng dẫn giặt len Milk Cotton và câu hỏi thường gặp.
-- [Cẩm nang đồ len](https://lenlen-official.vercel.app/cam-nang.html): Gợi ý quà tặng đồ len handmade TP.HCM theo ngân sách và mẹo chăm sóc len Milk Cotton bền phom.
-- [Liên hệ](https://lenlen-official.vercel.app/lien-he.html): SĐT/Zalo, Email, Fanpage Facebook, gian hàng Shopee, địa chỉ và giờ hỗ trợ.
+- [Trang chủ](https://lenlenhandmadestore.vercel.app/): Giới thiệu thương hiệu, Kho Voucher, 4 điểm khác biệt và sản phẩm nổi bật liên kết Shopee.
+- [Giới thiệu](https://lenlenhandmadestore.vercel.app/gioi-thieu.html): Câu chuyện LenLenHandmadeStore từ tháng 08/2026 và giá trị thủ công.
+- [Sản phẩm & Bảng giá](https://lenlenhandmadestore.vercel.app/san-pham.html): Tìm kiếm, lọc nhóm, sắp xếp giá, xem mô tả chất liệu và mở thẳng từng sản phẩm trên Shopee.
+- [Chính sách & FAQ](https://lenlenhandmadestore.vercel.app/chinh-sach.html): Chính sách giao hàng, thanh toán, voucher, đổi trả 7 ngày, hướng dẫn giặt len Milk Cotton và câu hỏi thường gặp.
+- [Cẩm nang đồ len](https://lenlenhandmadestore.vercel.app/cam-nang.html): Gợi ý quà tặng đồ len handmade TP.HCM theo ngân sách và mẹo chăm sóc len Milk Cotton bền phom.
+- [Liên hệ](https://lenlenhandmadestore.vercel.app/lien-he.html): SĐT/Zalo, Email, Fanpage Facebook, gian hàng Shopee, địa chỉ và giờ hỗ trợ.

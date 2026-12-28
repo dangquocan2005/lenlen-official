@@ -1,4 +1,4 @@
-// LenLen.Official Store – Xử lý Trang chủ, Trang Sản phẩm, Hộp thoại Chi tiết, Kho Voucher, Nhiều phương thức thanh toán & Giỏ hàng localStorage
+// LenLenHandmadeStore – Xử lý Trang chủ, Trang Sản phẩm, Hộp thoại Chi tiết, Kho Voucher, Nhiều phương thức thanh toán & Giỏ hàng localStorage
 
 (function () {
   const STORAGE_KEY = 'lenlen_shopee_cart_v1';

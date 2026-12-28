@@ -1,17 +1,17 @@
-// Thông tin gian hàng & sản phẩm đồng bộ trực tiếp từ Shopee LenLen Handmade Store (Shop ID: 1939547345)
+// Thông tin gian hàng & sản phẩm đồng bộ trực tiếp từ Shopee LenLenHandmadeStore (Shop ID: 1939547345)
 const SHOP_CHANNELS = {
-  name: 'LenLen Handmade Store',
-  brandName: 'LenLen.Official',
+  name: 'LenLenHandmadeStore',
+  brandName: 'LenLenHandmadeStore',
   phone: '0374157416',
   phoneDisplay: '0374 157 416',
   email: 'nguyenanhthu.ck2005@gmail.com',
   facebookUrl: 'https://www.facebook.com/share/1GwcmdPScA/?mibextid=wwXIfr',
-  websiteUrl: 'https://lenlen-official.vercel.app/'
+  websiteUrl: 'https://lenlenhandmadestore.vercel.app/'
 };
 
 const SHOPEE_SHOP = {
   active: true,
-  name: 'LenLen Handmade Store',
+  name: 'LenLenHandmadeStore',
   username: '9uwxp7ijb6',
   shopId: '1939547345',
   url: 'https://shopee.vn/9uwxp7ijb6',
@@ -35,7 +35,7 @@ const PRODUCTS = [
     highlights: [
       'Thiết kế biểu cảm Trái Đất (xanh dương – xanh lá) và Mặt Trời (vàng – cam) tươi sáng, đáng yêu.',
       'Mũi móc đều tay, chắc chắn, có quai treo tiện lợi giúp túi xách, balo hay chìa khóa thêm nổi bật.',
-      'Đang ưu đãi -43% trên gian hàng Shopee LenLen Handmade Store (chỉ 85.000đ).',
+      'Đang ưu đãi -43% trên gian hàng Shopee LenLenHandmadeStore (chỉ 85.000đ).',
       'Hỗ trợ gói quà và thiệp chúc mừng miễn phí (theo chính sách áp dụng).'
     ],
     care: 'Ngâm nước mát pha nước giặt dịu nhẹ, bóp nhẹ bằng tay, không chà hay vò mạnh; phơi phẳng nơi thoáng gió.',
@@ -88,7 +88,7 @@ const PRODUCTS = [
       'Phối màu phong cách Trung Hoa tinh tế (nâu – vàng – trắng), thanh lịch và khác biệt.',
       'Chiều cao 40cm lý tưởng làm quà sinh nhật, quà tốt nghiệp, kỷ niệm hoặc trang trí phòng khách.',
       'Đang áp dụng giá ưu đãi -11% (354.000đ) và được miễn phí giao hàng nội thành (đơn trên 300.000đ).',
-      'Hỗ trợ gói quà và thiệp chúc mừng miễn phí theo chính sách của LenLen.Official.'
+      'Hỗ trợ gói quà và thiệp chúc mừng miễn phí theo chính sách của LenLenHandmadeStore.'
     ],
     care: 'Tránh ẩm ướt lâu; khi cần vệ sinh chỉ ngâm nhẹ với nước giặt dịu nhẹ, bóp nhẹ phần len, không chà hay vò mạnh.',
     emoji: '🌻',
@@ -113,7 +113,7 @@ const PRODUCTS = [
     highlights: [
       'Tạo hình chú vịt len tròn mũm mĩm kết hợp nón len và túi xách hình dâu hồng cực kỳ dễ thương.',
       'Bề mặt len Milk Cotton mịn màng, cầm nắm êm tay, đường móc kín và chắc chắn.',
-      'Đang ưu đãi -22% trên Shopee LenLen Handmade Store (chỉ 215.000đ).',
+      'Đang ưu đãi -22% trên Shopee LenLenHandmadeStore (chỉ 215.000đ).',
       'Có thể nhắn shop đổi màu nón/túi theo sở thích và hỗ trợ gói quà + thiệp miễn phí.'
     ],
     care: 'Ngâm trong nước mát pha nước giặt dịu nhẹ, bóp nhẹ nhàng bằng tay rồi xả sạch; tuyệt đối không chà, không vò và không giặt máy.',
@@ -165,7 +165,7 @@ const PRODUCTS = [
     highlights: [
       'Phong cách nàng thơ nhẹ nhàng với họa tiết hoa cúc trắng nhụy vàng nổi bật, dễ phối váy áo.',
       'Trọng lượng nhẹ, mang đi dạo phố, đi biển hoặc chụp ảnh ngoại cảnh rất ăn hình.',
-      'Đang ưu đãi -28% trên gian hàng Shopee LenLen Handmade Store (chỉ 145.000đ).',
+      'Đang ưu đãi -28% trên gian hàng Shopee LenLenHandmadeStore (chỉ 145.000đ).',
       'Hỗ trợ gói quà và thiệp chúc mừng miễn phí khi mua làm quà tặng.'
     ],
     care: 'Giặt tay bằng cách ngâm với nước giặt dịu nhẹ và bóp nhẹ; không chà, không vò mạnh, thấm khô bằng khăn và phơi phẳng.',
@@ -191,7 +191,7 @@ const PRODUCTS = [
     highlights: [
       'Thiết kế Ếch Xanh Một Mắt cá tính, ngộ nghĩnh, tạo điểm nhấn vui nhộn cho trang phục thường ngày.',
       'Dây đeo chéo rảnh tay tiện lợi khi đi học, đi dạo hoặc du lịch.',
-      'Đang ưu đãi -26% trên Shopee LenLen Handmade Store (chỉ 145.000đ).',
+      'Đang ưu đãi -26% trên Shopee LenLenHandmadeStore (chỉ 145.000đ).',
       'Nhận đặt màu sắc theo yêu cầu và hỗ trợ gói quà + thiệp chúc mừng miễn phí.'
     ],
     care: 'Ngâm nước mát với nước giặt dịu nhẹ, bóp nhẹ bằng tay và xả sạch; tuyệt đối không chà xát hay vò xoắn, phơi phẳng nơi thoáng mát.',
@@ -210,7 +210,7 @@ const VOUCHERS = [
     code: 'LENLEN15',
     badge: 'Giảm 15K',
     title: 'Giảm 15.000đ cho đơn từ 150.000đ',
-    desc: 'Áp dụng tất cả sản phẩm len handmade tại LenLen.Official.',
+    desc: 'Áp dụng tất cả sản phẩm len handmade tại LenLenHandmadeStore.',
     type: 'fixed',
     value: 15000,
     minOrder: 150000
@@ -279,7 +279,7 @@ const PAYMENT_METHODS = [
     id: 'SHOPEEPAY',
     icon: '🛍️',
     label: 'ShopeePay / Thẻ / Trả góp qua Shopee',
-    shortDesc: 'Đặt trên Shopee LenLen Handmade Store để dùng ShopeePay, thẻ & voucher giảm 5K đơn 0đ.',
+    shortDesc: 'Đặt trên Shopee LenLenHandmadeStore để dùng ShopeePay, thẻ & voucher giảm 5K đơn 0đ.',
     guide: 'Sau khi tạo mã tham chiếu, bạn bấm nút "Mở Gian Hàng Shopee" (shopee.vn/9uwxp7ijb6) để thanh toán bằng ShopeePay, thẻ ngân hàng và lưu thêm voucher giảm 5.000đ đơn từ 0đ.'
   }
 ];
