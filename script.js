@@ -221,7 +221,7 @@
   function updateCategoryCounts() {
     const allCount = PRODUCTS.length;
     const decorCount = PRODUCTS.filter((p) => p.category === 'Decor & Quà tặng').length;
-    const tuiCount = PRODUCTS.filter((p) => p.category === 'Túi len').length;
+    const tuiCount = PRODUCTS.filter((p) => p.category === 'Túi & Phụ kiện').length;
 
     const countAllEl = document.getElementById('count-all');
     const countDecorEl = document.getElementById('count-decor');
@@ -297,7 +297,7 @@
               </h3>
               <p class="product-desc">${escapeHtml(product.shortDesc)}</p>
               <div class="product-meta">
-                <span class="meta-pill">Còn ${product.stock} sản phẩm</span>
+                <span class="meta-pill">${product.stock != null ? `Còn ${product.stock} sản phẩm` : 'Sẵn hàng Shopee'}</span>
                 ${variantTag}
               </div>
               <button type="button" class="detail-link-hint" data-detail-id="${escapeHtml(product.id)}">
@@ -338,7 +338,7 @@
         </div>
       `;
     } else {
-      const categoryOrder = ['Decor & Quà tặng', 'Túi len'];
+      const categoryOrder = ['Decor & Quà tặng', 'Túi & Phụ kiện'];
       const groupsToRender =
         activeCategory === 'Tất cả'
           ? categoryOrder.filter((cat) => filtered.some((p) => p.category === cat))
@@ -349,7 +349,7 @@
           const items = filtered.filter((p) => p.category === categoryName);
           if (items.length === 0) return '';
 
-          const groupIcon = categoryName === 'Túi len' ? '👜' : '🌸';
+          const groupIcon = categoryName === 'Túi & Phụ kiện' ? '👜' : '🌸';
           const itemsHtml = items
             .map((product) => {
               const discountBadgeText =
@@ -382,7 +382,7 @@
                     </h3>
                     <p class="menu-item-desc">${escapeHtml(product.shortDesc)}</p>
                     <div class="product-meta">
-                      <span class="meta-pill">Còn ${product.stock}</span>
+                      <span class="meta-pill">${product.stock != null ? `Còn ${product.stock}` : 'Sẵn hàng'}</span>
                       ${variantBadge}
                     </div>
                     <button type="button" class="detail-link-hint" data-detail-id="${escapeHtml(product.id)}">
@@ -426,10 +426,11 @@
     if (menuTableBodyEl) {
       menuTableBodyEl.innerHTML = filtered
         .map((product, index) => {
+          const stockText = product.stock != null ? `Còn ${product.stock}` : 'Còn hàng';
           const noteText =
             Array.isArray(product.variants) && product.variants.length > 0
-              ? `Còn ${product.stock} (${product.variants.join(', ')})`
-              : `Còn ${product.stock} sản phẩm`;
+              ? `${stockText} (${product.variants.join(', ')})`
+              : stockText;
 
           return `
             <tr>
@@ -504,7 +505,7 @@
         detailOldPriceEl.classList.add('hidden');
       }
     }
-    if (detailStockEl) detailStockEl.textContent = `Còn ${product.stock} sản phẩm`;
+    if (detailStockEl) detailStockEl.textContent = product.stock != null ? `Còn ${product.stock} sản phẩm` : 'Còn hàng trên Shopee';
 
     // Phân loại sản phẩm (nếu có)
     if (detailVariantsWrapEl && detailVariantsListEl) {
@@ -746,7 +747,7 @@
         <div class="cart-empty">
           <div class="cart-empty-emoji" aria-hidden="true">🧶</div>
           <p>Giỏ hàng của bạn đang trống.</p>
-          <a href="san-pham.html" class="btn btn-outline">Xem 7 sản phẩm LenLen</a>
+          <a href="san-pham.html" class="btn btn-outline">Xem ${PRODUCTS.length} sản phẩm LenLen</a>
         </div>
       `;
       if (voucherSectionEl) voucherSectionEl.classList.add('hidden');
